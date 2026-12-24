@@ -358,8 +358,8 @@ export default function KeyboardScene() {
       const pos =
         s === 'hero'
           ? m
-            ? { x: 0, y: -2.05, z: 0 }
-            : { x: 2.1, y: -0.95, z: 0 }
+            ? { x: 0, y: -2.4, z: 0 }
+            : { x: 2.1, y: -1.15, z: 0 }
           : s === 'about'
             ? m
               ? { x: 0.66, y: 1.8, z: 0 }

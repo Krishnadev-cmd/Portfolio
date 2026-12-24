@@ -3,12 +3,11 @@ import { useEffect, useRef } from 'react'
 import { currentSceneState, type SceneState } from '@/lib/scene-state'
 
 /*
-  The page background: a black hole with a glowing disk, seen almost edge on.
+  The page background: a black hole with a glowing disk, seen edge on.
 
-  Every pixel near the hole follows its own light ray through the bent space around it
-  (a Schwarzschild black hole, lengths in units of its radius). The disk is a flat ring, but rays
-  that pass over and under the hole curve round and hit its far side, which draws the halo.
-  Pixels further out only need a small, cheap correction.
+  The shape is drawn directly rather than simulated: an even white halo, a thin ring, a smoky blue
+  centre and a tapering disk that sweeps up into the halo. All lengths are in units of the ring's
+  radius, and colours are written as they appear on screen.
 */
 
 const VERT = `#version 300 es
@@ -18,10 +17,6 @@ const VIEW = `#version 300 es
 precision highp float;
 uniform vec2 res; uniform vec3 hole; uniform float time, dim, travel; uniform vec2 look;
 out vec4 o;
-
-const float SHADOW = 2.6;  // apparent radius of the dark centre
-const float INNER = 2.7, OUTER = 9.6; // disk edges
-const float REACH = 13.;   // rays further out than this are not traced
 
 float hash(vec3 p){ p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z); }
 vec3 hash3(vec3 p){ return vec3(hash(p), hash(p + 17.3), hash(p + 41.7)); }
@@ -38,108 +33,86 @@ float stars(vec3 d, float n, float keep, float size){
   return smoothstep(size, 0., length(d - s) * n) * (.25 + .75 * h.y * h.y) * tw;
 }
 
-// streaks of gas; the inner disk orbits faster, so the pattern is cross faded before it winds up
-float gas(float r, float ang, float t){
-  float a = ang + t * 5. / pow(r, 1.5);
-  vec2 c = vec2(cos(a), sin(a));
-  return .6 * noise(vec3(c * 2.6, r * 3.2)) + .4 * noise(vec3(c * 6., r * 9. + 7.));
-}
-vec4 disk(vec3 hit, float r){
-  float ang = atan(hit.z, hit.x);
-  float P = 14., k = time / P, f0 = fract(k), f1 = fract(k + .5);
-  float g = mix(gas(r, ang, (f0 - .5) * P), gas(r, ang + 2., (f1 - .5) * P), abs(f0 * 2. - 1.));
-  float edge = smoothstep(INNER, INNER + .5, r) * smoothstep(OUTER, OUTER * .55, r);
-  float wisps = mix(1., smoothstep(.28, .72, g), smoothstep(4., 8., r));
-  float heat = pow(INNER / r, 1.7) * (.7 + .6 * g);
-  vec3 col = mix(vec3(1., .74, .56), vec3(1., .96, .93), smoothstep(.08, .34, heat));
-  return vec4(col * heat * 4.6, clamp(edge * wisps * 1.15, 0., 1.));
-}
-
 mat3 rotY(float a){ float c = cos(a), s = sin(a); return mat3(c,0,s, 0,1,0, -s,0,c); }
 mat3 rotX(float a){ float c = cos(a), s = sin(a); return mat3(1,0,0, 0,c,-s, 0,s,c); }
+vec3 screen(vec3 a, vec3 b){ return 1. - (1. - clamp(a, 0., 1.)) * (1. - clamp(b, 0., 1.)); }
 
 void main(){
   vec2 uv = (gl_FragCoord.xy - .5 * res) / res.y;
-  // position around the hole, rolled so the disk climbs to the right
-  float roll = .15 + look.x * .5;
-  vec2 q = mat2(cos(roll), -sin(roll), sin(roll), cos(roll)) * (uv - hole.xy) / hole.z * SHADOW;
-  float b = length(q);
-  vec2 away = q / max(b, 1e-4);
+  vec2 m = (uv - hole.xy) / hole.z;
+  float r = length(m);
+  float ro = length(m - vec2(-.045, .05)); // the halo sits a touch higher on the left
+  float px = 1. / (hole.z * res.y); // one pixel
 
-  vec3 light = vec3(0.);
-  float through = 1.;                 // how much of the sky still shows
-  vec2 pull = -away * 2. / max(b, 1.); // far from the hole light bends by about 2 / b
+  // sky: blue haze fading to black, with a few stars pushed outward by gravity
+  vec3 c = vec3(.055, .082, .122) * exp(-r * r / 34.) + vec3(.004, .005, .008);
+  vec2 bent = uv - m / max(r * r, 1.) * hole.z * 1.6;
+  vec3 d = rotY(look.x + time * .003 + travel * .4) * rotX(look.y) * normalize(vec3(bent, -1.));
+  c += vec3(.80, .87, 1.) * (.75 * stars(d, 60., .09, .06) + .5 * stars(d, 130., .07, .11)) * smoothstep(1.7, 2.4, r);
+  c += vec3(.215, .20, .195) * exp(-max(ro - 1.74, 0.) / .27); // glow spilling off the halo
 
-  if (b < REACH) {
-    vec3 p = vec3(q, 16.), v = vec3(0., 0., -1.);
-    float tilt = .03 + look.y * .4;
-    vec3 n = vec3(0., cos(tilt), sin(tilt));
-    vec3 L = cross(p, v); float h2 = dot(L, L);
-    float side = dot(p, n);
-    bool fell = false;
-    int crossed = 0;
-    for (int i = 0; i < 120; i++) {
-      float r = length(p);
-      if (r < 1.02) { fell = true; break; }
-      if (p.z < -16. || (r > 17. && dot(p, v) > 0.)) break;
-      float h = clamp(r * .11, .06, 1.2);
-      float r2 = r * r;
-      v += -1.5 * h2 * p / (r2 * r2 * r) * h;
-      vec3 next = p + v * h;
-      float s1 = dot(next, n);
-      if (side * s1 < 0.) {
-        // later crossings are squeezed into a sliver at the photon ring, drawn cleanly below
-        if (crossed++ > 1) { side = s1; p = next; continue; }
-        vec3 hit = mix(p, next, side / (side - s1));
-        float hr = length(hit);
-        if (hr > INNER && hr < OUTER) {
-          vec4 g = disk(hit, hr);
-          light += through * g.a * g.rgb;
-          through *= 1. - g.a * .92;
-          if (through < .02) break;
-        }
-      }
-      side = s1; p = next;
-    }
-    if (fell) through = 0.;
-    vec3 w = normalize(v);
-    pull = mix(w.xy, pull, smoothstep(REACH * .7, REACH, b));
-  }
+  // the centre, brightening toward the ring
+  vec3 centre = vec3(.212, .247, .306) + .165 * pow(min(r, 1.), 3.);
+  c = mix(c, centre, smoothstep(1.5, 1.2, r));
 
-  // sky: nearly black, a blue haze around the hole, stars pushed aside by its gravity
-  float c0 = cos(roll), s0 = sin(roll);
-  vec2 bent = mat2(c0, s0, -s0, c0) * pull * hole.z / SHADOW * 2.2;
-  vec3 d = rotY(look.x + time * .003 + travel * .4) * rotX(look.y) * normalize(vec3(uv + bent, -1.));
-  float R = length(uv - hole.xy);
-  vec3 sky = vec3(.0035, .0045, .0075) + vec3(.020, .032, .055) * exp(-R * 2.1);
-  sky += vec3(.82, .89, 1.) * (1.1 * stars(d, 60., .13, .06) + .8 * stars(d, 130., .12, .11));
-  // light scattered in the lens: a halo round the ring and a soft streak along the disk
-  float bloom = .62 * exp(-abs(b - 3.7) * .8) + .16 * exp(-b * .2) + .22 * exp(-abs(q.y) * 1.9) * exp(-q.x * q.x * .02);
-  bloom *= mix(.16, 1., smoothstep(SHADOW * .8, SHADOW * 1.15, b)); // the centre stays dark
-  // the razor thin photon ring
-  float ring = exp(-pow((b - SHADOW) / max(.04, 1.1 * SHADOW / (hole.z * res.y)), 2.)) * 1.3;
+  // the halo
+  float halo = smoothstep(.88, 1.22, r) * smoothstep(1.80, 1.53, ro);
+  vec3 white = mix(vec3(.935), vec3(1., .992, .994), smoothstep(1.15, 1.5, r));
+  white = mix(white, vec3(1., .93, .94), smoothstep(1.56, 1.76, ro));
+  c = mix(c, white, halo);
+  c = screen(c, vec3(.60, .60, .61) * exp(-pow((r - 1.) / max(.024, .9 * px), 2.)));
 
-  vec3 c = sky * through + light + vec3(1., .93, .88) * ring + vec3(.80, .86, 1.) * bloom * .55;
-  c = 1. - exp(-c * 1.15);
-  c = pow(c, vec3(1. / 1.35)) * dim;
+  // the disk, climbing to the right
+  float roll = .166 + look.x * .3;
+  vec2 q = vec2(cos(roll) * m.x + sin(roll) * m.y, cos(roll) * m.y - sin(roll) * m.x);
+  float x = abs(q.x), y = q.y + .13;
+  float s = clamp(x / (q.x > 0. ? 3.5 : 3.75), 0., 1.);
+  float inside = smoothstep(1.35, .9, x);
+  float drift = time * .05;
+  float lower = mix(.19 * sqrt(1. - s), .115, inside);
+  float flare = .40 * exp(-max(x - 1.70, 0.) / .27);
+  float upper = mix(.19 * pow(1. - s, .6) + flare, .115, smoothstep(1.62, 1.3, x));
+  float h = y > 0. ? y / max(upper, 1e-3) : -y / max(lower, 1e-3);
+  // fine threads that run along the disk and follow it up into the halo
+  float threads = noise(vec3(h * 9. + (y > 0. ? 0. : 40.), q.x * 1.3 - drift * sign(q.x), 3.)) * .6
+                + noise(vec3(h * 21., q.x * 2.6 - drift * 1.6 * sign(q.x), 9.)) * .4;
+  // where the disk is only a few pixels thick the threads would flicker, so blend them out
+  float detail = smoothstep(4., 16., (y > 0. ? upper : lower) / px);
+  threads = mix(.5, threads, detail);
+  float ragged = .16 * (noise(vec3(q.x * 9. - drift * 4., h * 2., 5.)) - .5);
+  float body = smoothstep(1.02, mix(.45, .35, inside), h + ragged);
+  float solid = smoothstep(.6, .05, h);
+  float outer = smoothstep(1.6, 2.1, x);
+  body *= mix(1., mix(smoothstep(.20, .66, threads), 1., solid * smoothstep(1., .7, s)), outer);
+  body *= smoothstep(1., .93, s);
+  vec3 gas = mix(vec3(1., .945, .91), vec3(1., .99, .985), smoothstep(.9, 1.3, x));
+  gas = mix(gas, mix(vec3(.80, .66, .62), vec3(1., .985, .975), smoothstep(.34, .78, threads + solid * .42)), outer);
+  c = mix(c, gas, body);
+  // faint wisps hanging under the front of the disk
+  float wisp = smoothstep(.45, .95, .6 * noise(vec3(q.x * 3. - drift * 3., y * 30., 14.)) + .4 * noise(vec3(q.x * 9. - drift * 5., y * 55., 21.)));
+  c = screen(c, vec3(.60, .56, .55) * wisp * smoothstep(.0, -.1, y) * smoothstep(-.27, -.12, y) * smoothstep(3., 1.5, x));
+  // soft light around the disk
+  c = screen(c, vec3(.20, .185, .18) * exp(-max(h - 1., 0.) * max(y > 0. ? upper : lower, .05) / .09) * smoothstep(1.03, .8, s) * (1. - body));
+
+  c *= dim;
   c += (hash(vec3(gl_FragCoord.xy, 1.)) - .5) / 255.; // dither, no banding
   o = vec4(c, 1.);
 }`
 
 type Pose = { x: number; y: number; r: number; dim: number }
 
-// x and y are fractions of the viewport from its centre. r is the radius of the dark centre as a
-// fraction of the viewport height; the disk reaches about 3.7 times further.
+// x and y are fractions of the viewport from its centre. r is the radius of the thin ring as a
+// fraction of the viewport height; the halo reaches 1.7 times further, the disk 3.6 times.
 // Sections with running text get a dimmer sky.
 const POSES: Record<SceneState, Pose> = {
-  hero: { x: 0.22, y: 0.17, r: 0.115, dim: 1 },
+  hero: { x: 0.22, y: 0.21, r: 0.105, dim: 1 },
   skills: { x: 0.36, y: 0.2, r: 0.06, dim: 0.75 },
   projects: { x: 0.33, y: 0.22, r: 0.075, dim: 0.9 },
   about: { x: 0.24, y: -0.3, r: 0.11, dim: 0.5 },
   contact: { x: 0.25, y: 0.2, r: 0.1, dim: 0.9 },
 }
 const POSES_MOBILE: Record<SceneState, Pose> = {
-  hero: { x: 0, y: -0.18, r: 0.046, dim: 1 },
+  hero: { x: 0, y: -0.163, r: 0.041, dim: 1 },
   skills: { x: 0, y: -0.24, r: 0.06, dim: 0.9 },
   projects: { x: 0.22, y: 0.3, r: 0.035, dim: 0.9 },
   about: { x: 0.1, y: -0.36, r: 0.05, dim: 0.45 },
@@ -184,8 +157,7 @@ export default function BlackHole() {
     const loc = { res: u('res'), hole: u('hole'), time: u('time'), dim: u('dim'), travel: u('travel'), look: u('look') }
 
     const resize = () => {
-      // tracing is per pixel, so render at CSS resolution; the glow hides the upscale
-      const dpr = Math.min(window.devicePixelRatio, 1)
+      const dpr = Math.min(window.devicePixelRatio, 1.5)
       canvas.width = Math.round(window.innerWidth * dpr)
       canvas.height = Math.round(window.innerHeight * dpr)
       gl.viewport(0, 0, canvas.width, canvas.height)
