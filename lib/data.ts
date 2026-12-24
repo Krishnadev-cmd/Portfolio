@@ -201,16 +201,6 @@ export const impact = [
   { value: '7+', label: 'Projects shipped', company: 'Personal & freelance' },
 ]
 
-export const softSkills = [
-  'Teamwork',
-  'Problem solving',
-  'Ownership',
-  'Fast learner',
-  'Clear communication',
-  'Attention to detail',
-  'Curiosity',
-]
-
 export const education = [
   {
     abbreviation: 'CEV',

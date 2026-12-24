@@ -1,4 +1,4 @@
-// Which section owns the background right now. Shared by the keyboard and the wormhole.
+// Which section owns the background right now. Shared by the keyboard and the black hole.
 export type SceneState = 'hero' | 'skills' | 'projects' | 'about' | 'contact'
 
 /** A section takes over once its top passes this fraction of the viewport height. */

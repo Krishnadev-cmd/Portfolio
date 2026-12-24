@@ -354,12 +354,12 @@ export default function KeyboardScene() {
     const target = (s: State) => {
       const m = isMobile()
       const r = Math.min(1, (window.innerWidth / window.innerHeight) * 1.05)
-      const scale = r * (s === 'hero' ? 0.8 : s === 'contact' ? (m ? 0.32 : 0.75) : s === 'skills' ? (m ? 0.88 : 1.05) : s === 'about' ? (m ? 0.32 : 0.42) : 0.95)
+      const scale = r * (s === 'hero' ? (m ? 0.72 : 0.66) : s === 'contact' ? (m ? 0.32 : 0.75) : s === 'skills' ? (m ? 0.88 : 1.05) : s === 'about' ? (m ? 0.32 : 0.42) : 0.95)
       const pos =
         s === 'hero'
           ? m
-            ? { x: 0, y: -1.5, z: 0 }
-            : { x: 2.1, y: 0.1, z: 0 }
+            ? { x: 0, y: -2.05, z: 0 }
+            : { x: 2.1, y: -0.95, z: 0 }
           : s === 'about'
             ? m
               ? { x: 0.66, y: 1.8, z: 0 }

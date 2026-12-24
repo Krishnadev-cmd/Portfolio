@@ -38,7 +38,6 @@
   --font-pixel: var(--font-pixelify), var(--font-geist-mono), monospace;
   --color-action-hover: var(--action-hover);
   --ease-out: var(--ease);
-  --animate-marquee: marquee 40s linear infinite;
 }
 
 html {
@@ -140,10 +139,6 @@ p { text-wrap: pretty; }
 
 
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
 
 
 

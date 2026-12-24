@@ -1,9 +1,8 @@
 import KeyboardScene from '@/components/KeyboardScene'
-import Wormhole from '@/components/Wormhole'
+import BlackHole from '@/components/BlackHole'
 import Hero from '@/components/Hero'
 import TechStack from '@/components/TechStack'
 import Projects from '@/components/Projects'
-import Marquee from '@/components/Marquee'
 import Impact from '@/components/Impact'
 import Experience from '@/components/Experience'
 import Education from '@/components/Education'
@@ -13,8 +12,8 @@ import Footer from '@/components/Footer'
 export default function Home() {
   return (
     <>
-      {/* the wormhole, then the 3D keyboard, both fixed behind everything; it moves as these sections scroll in */}
-      <Wormhole />
+      {/* the black hole, then the 3D keyboard, both fixed behind everything; it moves as these sections scroll in */}
+      <BlackHole />
       <KeyboardScene />
       <div className="relative z-10">
         <main>
@@ -23,7 +22,6 @@ export default function Home() {
           <Projects />
           {/* while this block is on screen the keyboard sits small in the top right */}
           <div id="about">
-            <Marquee />
             <Impact />
             <Experience />
             <Education />
