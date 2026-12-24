@@ -212,9 +212,9 @@ export const techStack = [
 
 export const navLinks = [
   { name: 'Home', href: '#home' },
+  { name: 'Tech Stack', href: '#skills' },
   { name: 'Projects', href: '#projects' },
   { name: 'Experience', href: '#experience' },
-  { name: 'Tech Stack', href: '#skills' },
   { name: 'Education', href: '#education' },
   { name: 'Contact', href: '#contact' },
 ];

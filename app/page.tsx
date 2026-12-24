@@ -1,9 +1,10 @@
+import KeyboardScene from '@/components/KeyboardScene'
 import Hero from '@/components/Hero'
-import Impact from '@/components/Impact'
+import TechStack from '@/components/TechStack'
 import Projects from '@/components/Projects'
 import Marquee from '@/components/Marquee'
+import Impact from '@/components/Impact'
 import Experience from '@/components/Experience'
-import TechStack from '@/components/TechStack'
 import Education from '@/components/Education'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
@@ -11,17 +12,24 @@ import Footer from '@/components/Footer'
 export default function Home() {
   return (
     <>
-      <main>
-        <Hero />
-        <Impact />
-        <Projects />
-        <Marquee />
-        <Experience />
-        <TechStack />
-        <Education />
-        <Contact />
-      </main>
-      <Footer />
+      {/* 3D keyboard, fixed behind everything; it moves as these sections scroll in */}
+      <KeyboardScene />
+      <div className="relative z-10">
+        <main>
+          <Hero />
+          <TechStack />
+          <Projects />
+          {/* while this block is on screen the keyboard tucks itself away */}
+          <div id="about">
+            <Marquee />
+            <Impact />
+            <Experience />
+            <Education />
+          </div>
+          <Contact />
+        </main>
+        <Footer />
+      </div>
     </>
   )
 }

@@ -23,9 +23,10 @@ export default function Contact() {
     'w-full rounded-sm border border-white/10 bg-white/[0.04] px-4 py-3 text-sm outline-none transition-colors placeholder:text-[var(--foreground)]/30 focus:border-[var(--action)]'
 
   return (
-    <section id="contact" className="mx-auto max-w-[var(--page-width)] px-4 py-24 sm:px-6">
-      <div className="grid gap-12 lg:grid-cols-2">
-        <Reveal className="flex flex-col items-center gap-5 text-center lg:items-start lg:text-left">
+    <section id="contact" className="mx-auto min-h-screen max-w-[var(--page-width)] px-4 py-24 sm:px-6">
+      {/* right half stays open: the keyboard floats there */}
+      <div className="flex max-w-xl flex-col gap-10">
+        <Reveal className="flex flex-col items-start gap-5 text-left">
           <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--action)] sm:text-sm">Contact</span>
           <h2 className="text-4xl font-bold sm:text-6xl">
             <span data-perch="stand" className="inline-block">Liked my work?</span>
@@ -57,7 +58,7 @@ export default function Contact() {
         </Reveal>
 
         <Reveal delay={0.15}>
-          <form onSubmit={onSubmit} className="flex flex-col gap-4 rounded-xl border border-white/10 bg-white/[0.02] p-6">
+          <form onSubmit={onSubmit} className="flex flex-col gap-4 rounded-xl border border-white/10 bg-[#1d1b1a]/85 p-6 backdrop-blur-md">
             <label className="flex flex-col gap-1.5 text-sm">
               Name
               <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className={field} />

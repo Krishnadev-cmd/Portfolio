@@ -24,7 +24,7 @@ function Chips({ items, max = 3 }: { items: string[]; max?: number }) {
 
 export default function Projects() {
   return (
-    <section id="projects" className="mx-auto max-w-[var(--page-width)] px-4 py-20 sm:px-6">
+    <section id="projects" className="mx-auto max-w-[var(--page-width)] px-4 py-20 sm:px-6 md:min-h-[130vh]">
       <SectionTitle eyebrow="What I've built" title="Projects" />
 
       <div className="grid gap-6 md:grid-cols-2">
@@ -32,7 +32,7 @@ export default function Projects() {
           <Reveal key={p.id} delay={(i % 2) * 0.1}>
             <article
               data-perch="stand"
-              className="group relative flex h-[30rem] flex-col overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--action)]/50 hover:shadow-[0_0_30px_-10px_var(--action)]"
+              className="group relative flex h-[30rem] flex-col overflow-hidden rounded-xl border border-white/10 bg-[#1d1b1a]/90 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--action)]/50 hover:shadow-[0_0_30px_-10px_var(--action)]"
             >
               <div className="relative h-56 shrink-0 overflow-hidden">
                 <Image
@@ -71,7 +71,7 @@ export default function Projects() {
         ))}
       </div>
 
-      <Reveal className="mt-16">
+      <Reveal className="mt-16 rounded-xl bg-[var(--background)]/80 backdrop-blur-md">
         <h3 className="mb-6 text-2xl font-semibold">
           <span data-perch="stand" className="inline-block">Other noteworthy projects</span>
         </h3>
