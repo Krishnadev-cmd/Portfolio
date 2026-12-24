@@ -39,9 +39,10 @@ export default function TechStack() {
 
       <div className="sticky top-24 z-20 mx-auto w-full max-w-xl">
         <div
+          id="skill-panel"
           data-perch="stand"
           data-perch-x="right"
-          className="relative flex min-h-[120px] items-center gap-5 rounded-2xl card bg-surface/90 p-6 backdrop-blur-md"
+          className="relative flex min-h-[160px] items-center md:min-h-[140px] gap-5 rounded-2xl card bg-surface/90 p-6 backdrop-blur-md"
         >
           <button
             type="button"

@@ -138,7 +138,17 @@ export const otherProjects = [
   },
 ];
 
-export const experience = [
+export type Job = {
+  company: string
+  title: string
+  date: string
+  description: string[]
+  /** Drawn on a dark tile, so use a white or light version. */
+  logo?: string
+  link?: string
+}
+
+export const experience: Job[] = [
   {
     company: 'Fellowship.AI',
     title: 'Data Science Fellow',
@@ -151,6 +161,7 @@ export const experience = [
   },
   {
     company: 'UST Global',
+    logo: '/logos/ust.svg',
     title: 'Generative AI Engineer',
     date: 'Dec 2025 - Present',
     description: [

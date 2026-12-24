@@ -404,6 +404,8 @@ export default function KeyboardScene() {
     let to = target('hero')
     let t0 = performance.now()
     let stateStart = t0
+    let lift = 0 // extra height that keeps the board right under the info panel
+    const corner = new THREE.Vector3()
     let loopY = 0 // spin / sway offset, folded into cur on state change
     const revealStart = performance.now()
 
@@ -561,7 +563,20 @@ export default function KeyboardScene() {
       else loopY = 0
 
       const reveal = reduce ? 1 : elasticOut(clamp01((now - revealStart) / 1500))
-      root.position.set(cur.pos.x + mouseX * 0.15, cur.pos.y - mouseY * 0.1, cur.pos.z)
+      // Tech Stack: the panel slides up and sticks while scrolling, so the board follows it.
+      // Uses the panel's top plus a fixed height, so text changes on hover never move the keys.
+      const panel = state === 'skills' && e === 1 ? document.getElementById('skill-panel') : null
+      if (panel) {
+        root.updateMatrixWorld(true)
+        const vh = window.innerHeight
+        const screenY = (x: number) => ((1 - board.localToWorld(corner.set(x, KEY_H, -depth / 2)).project(camera).y) / 2) * vh
+        const boardTop = Math.min(screenY(-BOARD_W / 2), screenY(BOARD_W / 2))
+        const wanted = panel.getBoundingClientRect().top + 160 + 24
+        // about 6.4 world units per viewport height at this camera
+        lift += ((boardTop - wanted) / vh) * 6.4 * (reduce ? 1 : Math.min(1, dt * 9))
+        lift = Math.min(1.6, Math.max(0, lift))
+      } else if (state !== 'skills') lift += (0 - lift) * Math.min(1, dt * 5)
+      root.position.set(cur.pos.x + mouseX * 0.15, cur.pos.y + lift - mouseY * 0.1, cur.pos.z)
       root.scale.setScalar(Math.max(0.001, cur.scale * reveal))
       qSide.setFromEuler(euler.set(0, isMobile() ? -Math.PI / 6 : -Math.PI / 12, 0))
       qState.setFromEuler(euler.set(cur.rot.x, cur.rot.y + loopY, cur.rot.z))

@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 import { experience } from '@/lib/data'
 import Reveal, { SectionTitle } from './Reveal'
@@ -27,9 +28,16 @@ export default function Experience() {
             </Reveal>
             <Reveal delay={0.05 + i * 0.05}>
               <article className="rounded-2xl card p-6 transition-colors duration-150 ease-out hover:border-line-strong">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-display text-xl font-semibold tracking-[-0.02em]">{job.title}</h3>
-                  <span className="text-sm text-fg-2">{job.company}</span>
+                <div className="flex items-center gap-4">
+                  {job.logo && (
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-line bg-raised">
+                      <Image src={job.logo} alt={`${job.company} logo`} width={40} height={40} unoptimized />
+                    </span>
+                  )}
+                  <div className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3 className="font-display text-xl font-semibold tracking-[-0.02em]">{job.title}</h3>
+                    <span className="text-sm text-fg-2">{job.company}</span>
+                  </div>
                 </div>
                 <ul className="mt-4 flex flex-col gap-3">
                   {job.description.map((d) => (
