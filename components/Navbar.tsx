@@ -110,7 +110,7 @@ export default function Navbar() {
               href={personalInfo.resumeLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-11 items-center justify-center rounded-[10px] bg-action text-sm font-medium text-[#1a1206]"
+              className="flex h-11 items-center justify-center rounded-[10px] bg-action text-sm font-medium text-[#191105]"
             >
               Resume
             </a>

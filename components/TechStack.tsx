@@ -82,7 +82,7 @@ export default function TechStack() {
                     <div className="mt-3 flex items-center gap-3">
                       <div className="flex flex-1 gap-[3px]" role="meter" aria-valuenow={info.level} aria-valuemin={0} aria-valuemax={100} aria-label={`${info.name} level`}>
                         {Array.from({ length: 20 }, (_, k) => (
-                          <span key={k} className="h-1.5 flex-1" style={{ background: k < Math.round(info.level! / 5) ? info.color : 'rgba(239,233,222,0.08)' }} />
+                          <span key={k} className="h-1.5 flex-1" style={{ background: k < Math.round(info.level! / 5) ? info.color : 'rgba(196,214,245,0.1)' }} />
                         ))}
                       </div>
                       <span className="font-mono text-xs text-fg-3 tabular-nums">{info.level}%</span>

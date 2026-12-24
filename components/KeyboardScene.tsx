@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { techStack } from '@/lib/data'
+import { currentSceneState, type SceneState } from '@/lib/scene-state'
 import {
   BOTTOM,
   PHYSICAL,
@@ -21,15 +22,9 @@ import {
     projects  turned around, Bongo Cat types on the keys from behind
     about     small, top right, cat still typing (Impact / Experience / Education)
     contact   bottom right, swaying, keycaps bounce
-  Section ids and when they take over (fraction of viewport height):
+  When each section takes over is in lib/scene-state.ts.
 */
-type State = 'hero' | 'skills' | 'projects' | 'about' | 'contact'
-const TRIGGERS: { id: string; state: State; threshold: number }[] = [
-  { id: 'skills', state: 'skills', threshold: 0.5 },
-  { id: 'projects', state: 'projects', threshold: 0.7 },
-  { id: 'about', state: 'about', threshold: 0.55 },
-  { id: 'contact', state: 'contact', threshold: 0.3 },
-]
+type State = SceneState
 
 type Skill = (typeof techStack)[number] & { short?: string; invert?: boolean; icon?: string }
 
@@ -161,29 +156,13 @@ export default function KeyboardScene() {
     camera.position.set(0, 4.6, 7.2)
     camera.lookAt(0, 0, 0)
 
-    scene.add(new THREE.HemisphereLight(0xfff1dc, 0x1a1412, 1.1))
+    scene.add(new THREE.HemisphereLight(0xdde8ff, 0x0e1626, 1.1))
     const key = new THREE.DirectionalLight(0xffffff, 2.2)
     key.position.set(3, 7, 5)
     scene.add(key)
-    const rim = new THREE.PointLight(0xffae23, 14, 12)
+    const rim = new THREE.PointLight(0xf4b860, 14, 12)
     rim.position.set(-3, -1, 2)
     scene.add(rim)
-
-    // ---------- stars (space theme) ----------
-    const starGeo = new THREE.BufferGeometry()
-    const STAR_N = 700
-    const starPos = new Float32Array(STAR_N * 3)
-    for (let i = 0; i < STAR_N; i++) {
-      starPos[i * 3] = (Math.random() - 0.5) * 40
-      starPos[i * 3 + 1] = (Math.random() - 0.5) * 24
-      starPos[i * 3 + 2] = -6 - Math.random() * 18
-    }
-    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3))
-    const stars = new THREE.Points(
-      starGeo,
-      new THREE.PointsMaterial({ color: 0xfff1dc, size: 0.05, transparent: true, opacity: 0.6, sizeAttenuation: true })
-    )
-    scene.add(stars)
 
     // ---------- keyboard ----------
     const root = new THREE.Group() // pose (position / rotation / scale)
@@ -196,19 +175,19 @@ export default function KeyboardScene() {
     const caseW = BOARD_W + PAD * 2
     const caseD = depth + PAD * 2
 
-    const caseMat = new THREE.MeshStandardMaterial({ color: 0x24201e, roughness: 0.55, metalness: 0.35 })
+    const caseMat = new THREE.MeshStandardMaterial({ color: 0x1a2130, roughness: 0.55, metalness: 0.35 })
     const caseMesh = new THREE.Mesh(new RoundedBoxGeometry(caseW, CASE_H, caseD, 4, 0.14), caseMat)
     caseMesh.position.y = -CASE_H / 2
     board.add(caseMesh)
 
-    const plateMat = new THREE.MeshStandardMaterial({ color: 0x110f0e, roughness: 0.9 })
+    const plateMat = new THREE.MeshStandardMaterial({ color: 0x0b0f18, roughness: 0.9 })
     const plate = new THREE.Mesh(new THREE.BoxGeometry(BOARD_W + 0.08, 0.02, depth + 0.08), plateMat)
     plate.position.y = 0.005
     board.add(plate)
 
     const glow = new THREE.Mesh(
       new RoundedBoxGeometry(caseW - 0.1, 0.03, caseD - 0.1, 2, 0.1),
-      new THREE.MeshBasicMaterial({ color: 0xffae23, transparent: true, opacity: 0.85 })
+      new THREE.MeshBasicMaterial({ color: 0xf4b860, transparent: true, opacity: 0.85 })
     )
     glow.position.y = -CASE_H - 0.005
     board.add(glow)
@@ -254,7 +233,7 @@ export default function KeyboardScene() {
       const group = new THREE.Group()
       group.position.set(x + w / 2, KEY_H / 2 + 0.02, z)
       const mat = new THREE.MeshStandardMaterial({
-        color: opts.accent ? 0xf0a01a : 0x34302d,
+        color: opts.accent ? 0xe3a54c : 0x2c3548,
         roughness: 0.6,
         metalness: 0.05,
         emissive: new THREE.Color(opts.color),
@@ -267,7 +246,7 @@ export default function KeyboardScene() {
         ? keyTexture(units, { legend: opts.legend, text: opts.skill.short, textColor: opts.skill.color })
         : keyTexture(units, {
             text: opts.mod?.action === 'space' ? '<KD/>' : opts.mod?.label,
-            textColor: opts.accent ? '#161413' : undefined,
+            textColor: opts.accent ? '#141109' : undefined,
           })
       if (opts.skill?.icon) {
         loadSvg(devicon(opts.skill.icon))
@@ -325,7 +304,7 @@ export default function KeyboardScene() {
         make: (x: number, w: number) => {
           if (m.label === 'Esc') physicalToKey.set('escape', keys.length)
           if (m.label === '⌫') physicalToKey.set('backspace', keys.length)
-          addKey(x, z, m.units, w, { id, select: modSelect(m), mod: m, color: '#ffae23', accent: m.accent })
+          addKey(x, z, m.units, w, { id, select: modSelect(m), mod: m, color: '#f4b860', accent: m.accent })
         },
       })
       const skillItems = [0, 1, 2, 3, 4].map((c) => {
@@ -353,7 +332,7 @@ export default function KeyboardScene() {
       layoutRow(
         BOTTOM.map((m, i) => ({
           units: m.units,
-          make: (x: number, w: number) => addKey(x, z, m.units, w, { id: `b${i}`, select: modSelect(m), mod: m, color: '#ffae23' }),
+          make: (x: number, w: number) => addKey(x, z, m.units, w, { id: `b${i}`, select: modSelect(m), mod: m, color: '#f4b860' }),
         })),
         z
       )
@@ -419,15 +398,6 @@ export default function KeyboardScene() {
       t0 = instant || reduce ? performance.now() - 10000 : performance.now()
       stateStart = performance.now()
       if (s !== 'skills') setHover(-1)
-    }
-
-    const currentState = (): State => {
-      let s: State = 'hero'
-      for (const { id, state: st, threshold } of TRIGGERS) {
-        const el = document.getElementById(id)
-        if (el && el.getBoundingClientRect().top <= window.innerHeight * threshold) s = st
-      }
-      return s
     }
 
     // ---------- interaction ----------
@@ -543,7 +513,7 @@ export default function KeyboardScene() {
       const dt = Math.min(0.05, (now - last) / 1000)
       last = now
 
-      setState(currentState())
+      setState(currentSceneState())
 
       // tween base pose (1s, quad out)
       const e = quadOut(clamp01((now - t0) / 1000))
@@ -627,9 +597,6 @@ export default function KeyboardScene() {
           f.material.rotation = lean
         })
       }
-
-      stars.rotation.y = mouseX * 0.05 + now * 0.00001
-      stars.rotation.x = mouseY * 0.03
 
       renderer.render(scene, camera)
     }

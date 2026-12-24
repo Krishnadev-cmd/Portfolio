@@ -66,7 +66,7 @@ export const projects: Project[] = [
     id: 1,
     title: 'MarketOps',
     kind: 'Publishing platform',
-    tone: '#5c3a12',
+    tone: '#4a3a26',
     video: '/videos/marketops.mp4',
     poster: '/videos/marketops.jpg',
     description: ' compliance-driven platform for publishing marketing content across LinkedIn and web, enforcing dual-authorization approvals, version locking, pre-publish checks, and immutable audit logs.',
@@ -244,7 +244,7 @@ export const techStack = [
   { name: 'Socket.io', icon: 'socketio/socketio-original.svg', color: '#f0f0f0', invert: true, level: 70, desc: 'Real-time features like chat and live updates.' },
   { name: 'TensorFlow', icon: 'tensorflow/tensorflow-original.svg', color: '#ff6f00', level: 80, desc: 'Training and serving deep learning models.' },
   { name: 'Machine Learning', icon: 'scikitlearn/scikitlearn-original.svg', color: '#f7931e', level: 75, desc: 'Classic ML, causal inference and computer vision projects.' },
-  { name: 'LLMs & RAG', short: 'LLM', color: '#ffae23', desc: 'Retrieval-augmented generation and LLM apps, my day job at UST Global.' },
+  { name: 'LLMs & RAG', short: 'LLM', color: '#f4b860', desc: 'Retrieval-augmented generation and LLM apps, my day job at UST Global.' },
   { name: 'Cloud Functions', icon: 'googlecloud/googlecloud-original.svg', color: '#4285f4', level: 70, desc: 'Serverless functions for event-driven backends.' },
   { name: 'Data Structures & Algorithms', short: 'DSA', color: '#a78bfa', level: 80, desc: 'Problem solving fundamentals behind everything else.' },
 ]

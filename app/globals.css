@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  /* warm ink ramp: a desk lit by one lamp */
-  --deep: #0d0b09;
-  --background: #110f0c;
-  --surface: #191612;
-  --raised: #231f1a;
-  --line: rgba(246, 236, 217, 0.08);
-  --line-strong: rgba(246, 236, 217, 0.15);
-  --foreground: #f6ecd9;
-  --fg-2: #bdb09a;
-  --fg-3: #8f8370;
-  --muted: #4d463c;
-  /* lamp light, plus a darker shade for hovers and ink */
-  --action: #ffb224;
-  --action-hover: #ffc457;
+  /* deep space ramp: blue black with starlight text */
+  --deep: #04060c;
+  --background: #070a12;
+  --surface: #0e131f;
+  --raised: #182030;
+  --line: rgba(196, 214, 245, 0.11);
+  --line-strong: rgba(196, 214, 245, 0.2);
+  --foreground: #ecf1f9;
+  --fg-2: #b3bed1;
+  --fg-3: #8794ab;
+  --muted: #46526a;
+  /* accretion disk gold, plus a lighter shade for hovers */
+  --action: #f4b860;
+  --action-hover: #ffce85;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --page-width: 1200px;
 }
@@ -86,9 +86,9 @@ p { text-wrap: pretty; }
   line-height: 0.98;
 }
 
-/* Hero name: cream fading to sand, one hue, no glow. */
+/* Hero name: starlight fading to steel blue, one hue, no glow. */
 .ink-fade {
-  background: linear-gradient(90deg, #fbf3e4 0%, #fbf3e4 35%, #b8a78a 100%);
+  background: linear-gradient(90deg, #f7f9fd 0%, #f7f9fd 35%, #8fa8d0 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -97,7 +97,7 @@ p { text-wrap: pretty; }
 /* Signature: a stair stepped pixel underline, drawn on a 2px grid. */
 .pixel-underline {
   padding-bottom: 10px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffb224' d='M0 0h4v2h4v2H4V2H0z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4' shape-rendering='crispEdges'%3E%3Cpath fill='%23f4b860' d='M0 0h4v2h4v2H4V2H0z'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: 0 100%;
   background-size: 8px 4px;
@@ -109,7 +109,7 @@ p { text-wrap: pretty; }
   .card {
     border: 1px solid var(--line);
     background-color: var(--surface);
-    box-shadow: inset 0 1px 0 rgba(246, 236, 217, 0.04);
+    box-shadow: inset 0 1px 0 rgba(196, 214, 245, 0.05);
   }
 }
 
@@ -152,11 +152,11 @@ p { text-wrap: pretty; }
 .bubble {
   image-rendering: pixelated;
   box-shadow:
-    0 -3px 0 0 #0d0908, 0 3px 0 0 #0d0908, -3px 0 0 0 #0d0908, 3px 0 0 0 #0d0908;
+    0 -3px 0 0 #04060c, 0 3px 0 0 #04060c, -3px 0 0 0 #04060c, 3px 0 0 0 #04060c;
 }
 
 /* project details */
-.project-dialog::backdrop { background: rgba(8, 7, 5, 0.8); }
+.project-dialog::backdrop { background: rgba(3, 5, 10, 0.82); }
 .project-dialog[open] { animation: dialog-in 0.2s var(--ease); }
 @keyframes dialog-in {
   from { opacity: 0; transform: translateY(8px); }

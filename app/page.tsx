@@ -1,4 +1,5 @@
 import KeyboardScene from '@/components/KeyboardScene'
+import Wormhole from '@/components/Wormhole'
 import Hero from '@/components/Hero'
 import TechStack from '@/components/TechStack'
 import Projects from '@/components/Projects'
@@ -12,7 +13,8 @@ import Footer from '@/components/Footer'
 export default function Home() {
   return (
     <>
-      {/* 3D keyboard, fixed behind everything; it moves as these sections scroll in */}
+      {/* the wormhole, then the 3D keyboard, both fixed behind everything; it moves as these sections scroll in */}
+      <Wormhole />
       <KeyboardScene />
       <div className="relative z-10">
         <main>

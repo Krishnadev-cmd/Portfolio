@@ -23,14 +23,14 @@ export const SPACE_INFO = {
   name: 'Space',
   short: '␣',
   desc: 'Everything above, held together by curiosity, coffee and late-night commits.',
-  color: '#ffae23',
+  color: '#f4b860',
 }
 
 export const ENTER_INFO = {
   name: 'Enter',
   short: '↵',
   desc: "That's the one. Taking you to the contact form so we can build something together.",
-  color: '#ffae23',
+  color: '#f4b860',
 }
 
 export type KeySelect = { kind: 'skill'; index: number } | { kind: 'space' | 'enter' | 'clear' }
