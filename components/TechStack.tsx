@@ -5,6 +5,7 @@ import { Volume2, VolumeX } from 'lucide-react'
 import { techStack } from '@/lib/data'
 import { ENTER_INFO, SELECT_EVENT, SPACE_INFO, devicon, type KeySelect } from '@/lib/keyboard'
 import { SectionTitle } from './Reveal'
+import { SECTION } from '@/lib/ui'
 
 type Info = { name: string; desc: string; color: string; icon?: string; short?: string; invert?: boolean; level?: number }
 
@@ -33,21 +34,21 @@ export default function TechStack() {
     })
 
   return (
-    <section id="skills" className="relative mx-auto flex min-h-[120vh] max-w-[var(--page-width)] flex-col px-4 py-24 sm:px-6">
-      <SectionTitle eyebrow="Tools I build with" title="Tech Stack" />
+    <section id="skills" className={`${SECTION} relative flex min-h-[230vh] flex-col`}>
+      <SectionTitle index="01" eyebrow="Tools I build with" title="Tech Stack" />
 
       <div className="sticky top-24 z-20 mx-auto w-full max-w-xl">
         <div
           data-perch="stand"
           data-perch-x="right"
-          className="relative flex min-h-[124px] items-center gap-5 rounded-xl border border-white/10 bg-[#1d1b1a]/80 p-5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] backdrop-blur-md"
+          className="relative flex min-h-[120px] items-center gap-5 rounded-2xl card bg-surface/90 p-6 backdrop-blur-md"
         >
           <button
             type="button"
             onClick={toggleMute}
             aria-label={muted ? 'Turn key sounds on' : 'Turn key sounds off'}
             title={muted ? 'Sound off' : 'Sound on'}
-            className="absolute right-2 top-2 flex h-7 w-7 cursor-pointer items-center justify-center rounded-sm text-[var(--foreground)]/40 transition-colors hover:text-[var(--action)]"
+            className="absolute right-2 top-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-fg-3 transition-colors duration-150 ease-out hover:bg-raised hover:text-fg"
           >
             {muted ? <VolumeX size={14} /> : <Volume2 size={14} />}
           </button>
@@ -62,38 +63,43 @@ export default function TechStack() {
                 className="flex w-full items-center gap-5"
               >
                 <div
-                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg border-2 bg-[var(--background)]"
-                  style={{ borderColor: info.color, boxShadow: `0 0 18px -4px ${info.color}` }}
+                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-line bg-raised"
                 >
                   {info.icon ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={devicon(info.icon)} alt="" className={`h-10 w-10 ${info.invert ? 'invert' : ''}`} />
                   ) : (
-                    <span className="font-mono text-lg font-bold" style={{ color: info.color }}>
+                    <span className="font-mono text-lg font-medium" style={{ color: info.color }}>
                       {info.short}
                     </span>
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-lg font-semibold sm:text-xl">{info.name}</h3>
-                  <p className="text-xs leading-relaxed text-[var(--foreground)]/70 sm:text-sm">{info.desc}</p>
+                  <h3 className="font-display text-lg font-semibold tracking-[-0.02em]">{info.name}</h3>
+                  <p className="mt-1 pr-6 text-sm leading-6 text-fg-2">{info.desc}</p>
                   {info.level !== undefined && (
-                    <div className="mt-2 flex items-center gap-3">
+                    <div className="mt-3 flex items-center gap-3">
                       <div className="flex flex-1 gap-[3px]" role="meter" aria-valuenow={info.level} aria-valuemin={0} aria-valuemax={100} aria-label={`${info.name} level`}>
                         {Array.from({ length: 20 }, (_, k) => (
-                          <span key={k} className="h-1.5 flex-1" style={{ background: k < Math.round(info.level! / 5) ? info.color : 'rgba(255,255,255,0.1)' }} />
+                          <span key={k} className="h-1.5 flex-1" style={{ background: k < Math.round(info.level! / 5) ? info.color : 'rgba(239,233,222,0.08)' }} />
                         ))}
                       </div>
-                      <span className="text-xs tabular-nums text-[var(--foreground)]/50">{info.level}%</span>
+                      <span className="font-mono text-xs text-fg-3 tabular-nums">{info.level}%</span>
                     </div>
                   )}
                 </div>
               </motion.div>
             ) : (
-              <motion.div key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="w-full text-center font-mono text-sm text-[var(--foreground)]/60">
-                <span className="text-[var(--action)]">$</span> hover or press a key
-                <span className="hidden sm:inline"> (or type 1-5, Q-T, A-G, Z-B)</span>
-                <span className="ml-1 inline-block h-4 w-2 translate-y-0.5 animate-pulse bg-[var(--action)]" />
+              <motion.div key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex w-full flex-col items-center gap-3 text-center text-sm text-fg-2">
+                Hover or press a key
+                <span className="hidden items-center gap-2 font-mono text-xs text-fg-3 sm:flex">
+                  or type
+                  {['1–5', 'Q–T', 'A–G', 'Z–B'].map((k) => (
+                    <kbd key={k} className="rounded-md border border-line border-b-2 bg-raised px-2 py-0.5 font-mono text-xs text-fg-2">
+                      {k}
+                    </kbd>
+                  ))}
+                </span>
               </motion.div>
             )}
           </AnimatePresence>

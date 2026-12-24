@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react'
 import { Github, Linkedin, Mail, Send } from 'lucide-react'
 import { personalInfo } from '@/lib/data'
 import Reveal from './Reveal'
+import { BTN_PRIMARY, BTN_SECONDARY, SECTION } from '@/lib/ui'
 
 const MAX = 300
 
@@ -20,54 +21,44 @@ export default function Contact() {
   }
 
   const field =
-    'w-full rounded-sm border border-white/10 bg-white/[0.04] px-4 py-3 text-sm outline-none transition-colors placeholder:text-[var(--foreground)]/30 focus:border-[var(--action)]'
+    'h-11 w-full rounded-[10px] border border-line bg-raised px-4 text-[15px] text-fg outline-none transition-colors duration-150 ease-out placeholder:text-fg-3 focus:border-action/70'
 
   return (
-    <section id="contact" className="mx-auto min-h-screen max-w-[var(--page-width)] px-4 py-24 sm:px-6">
+    <section id="contact" className={`${SECTION} min-h-screen`}>
       {/* right half stays open: the keyboard floats there */}
       <div className="flex max-w-xl flex-col gap-10">
-        <Reveal className="flex flex-col items-start gap-5 text-left">
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--action)] sm:text-sm">Contact</span>
-          <h2 className="text-4xl font-bold sm:text-6xl">
-            <span data-perch="stand" className="inline-block">Liked my work?</span>
+        <Reveal className="flex flex-col items-start gap-3">
+          <span className="flex items-center gap-3 font-pixel text-base text-action"><span className="text-fg-3 tabular-nums">06</span>Contact</span>
+          <h2 className="display text-5xl md:text-7xl">
+            <span data-perch="stand" data-perch-x="center" className="inline-block">Liked my <br className="md:hidden" />work?</span>
           </h2>
-          <p className="max-w-md text-[var(--foreground)]/70">
+          <p className="mt-3 max-w-md text-base leading-7 text-fg-2">
             I&apos;m open to new roles and interesting projects. Whether you want to hire me or just say hi, my inbox is always open.
           </p>
-          <a href={`mailto:${personalInfo.email}`} className="inline-flex items-center gap-2 text-lg font-medium text-[var(--action)] hover:underline">
-            <Mail size={20} /> {personalInfo.email}
+          <a href={`mailto:${personalInfo.email}`} className="mt-3 inline-flex items-center gap-2 text-base text-fg underline decoration-line-strong underline-offset-4 transition-colors duration-150 ease-out hover:decoration-action">
+            <Mail size={18} strokeWidth={1.5} className="text-fg-3" /> {personalInfo.email}
           </a>
-          <div className="flex gap-3">
-            <a
-              href={personalInfo.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-sm border border-white/10 px-4 py-2 text-sm transition-colors hover:border-[var(--action)] hover:text-[var(--action)]"
-            >
-              <Linkedin size={18} /> LinkedIn
+          <div className="mt-3 flex gap-3">
+            <a href={personalInfo.social.linkedin} target="_blank" rel="noopener noreferrer" className={BTN_SECONDARY}>
+              <Linkedin size={16} strokeWidth={1.5} /> LinkedIn
             </a>
-            <a
-              href={personalInfo.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-sm border border-white/10 px-4 py-2 text-sm transition-colors hover:border-[var(--action)] hover:text-[var(--action)]"
-            >
-              <Github size={18} /> GitHub
+            <a href={personalInfo.social.github} target="_blank" rel="noopener noreferrer" className={BTN_SECONDARY}>
+              <Github size={16} strokeWidth={1.5} /> GitHub
             </a>
           </div>
         </Reveal>
 
-        <Reveal delay={0.15}>
-          <form onSubmit={onSubmit} className="flex flex-col gap-4 rounded-xl border border-white/10 bg-[#1d1b1a]/85 p-6 backdrop-blur-md">
-            <label className="flex flex-col gap-1.5 text-sm">
+        <Reveal delay={0.05}>
+          <form onSubmit={onSubmit} className="flex flex-col gap-5 rounded-2xl card bg-surface/95 p-6 backdrop-blur-md">
+            <label className="flex flex-col gap-2 text-sm text-fg-2">
               Name
               <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className={field} />
             </label>
-            <label className="flex flex-col gap-1.5 text-sm">
-              E-mail
+            <label className="flex flex-col gap-2 text-sm text-fg-2">
+              Email
               <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={field} />
             </label>
-            <label className="flex flex-col gap-1.5 text-sm">
+            <label className="flex flex-col gap-2 text-sm text-fg-2">
               Message
               <textarea
                 required
@@ -75,18 +66,15 @@ export default function Contact() {
                 maxLength={MAX}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Tell me about your project..."
-                className={`${field} resize-none`}
+                placeholder="Tell me about your project"
+                className={`${field} h-auto resize-none py-3 leading-6`}
               />
-              <span className="self-end text-xs tabular-nums text-[var(--foreground)]/40">
+              <span className="self-end font-mono text-xs text-fg-3 tabular-nums">
                 {message.length} / {MAX}
               </span>
             </label>
-            <button
-              type="submit"
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-sm bg-[var(--action)] px-4 py-2.5 text-sm font-medium text-[var(--background)] transition-colors hover:bg-[var(--action)]/80"
-            >
-              Send <Send size={16} />
+            <button type="submit" className={`${BTN_PRIMARY} cursor-pointer`}>
+              Send <Send size={16} strokeWidth={1.5} />
             </button>
           </form>
         </Reveal>

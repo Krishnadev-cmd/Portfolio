@@ -18,8 +18,8 @@ import {
   A 3D keyboard fixed behind the whole page. It changes pose per section:
     hero      right side, slow spin
     skills    centred, facing the viewer, keys can be pressed
-    projects  turned around, the pixel avatar walks across the keys
-    about     tucked away (Impact / Experience / Education)
+    projects  turned around, Bongo Cat types on the keys from behind
+    about     small, top right, cat still typing (Impact / Experience / Education)
     contact   bottom right, swaying, keycaps bounce
   Section ids and when they take over (fraction of viewport height):
 */
@@ -213,20 +213,28 @@ export default function KeyboardScene() {
     glow.position.y = -CASE_H - 0.005
     board.add(glow)
 
-    // the pixel avatar from the sprite sheet walks across the board in the projects pose
-    const walkTex = new THREE.TextureLoader().load('/sprites/avatar.png')
-    walkTex.magFilter = THREE.NearestFilter
-    walkTex.minFilter = THREE.NearestFilter
-    walkTex.colorSpace = THREE.SRGBColorSpace
-    walkTex.repeat.set(1 / 4, 1 / 7)
-    walkTex.offset.set(0, 5 / 7) // row 1 = walk
-    const walker = new THREE.Sprite(new THREE.SpriteMaterial({ map: walkTex, transparent: true, toneMapped: false, depthTest: true }))
-    walker.scale.set(0.8, 0.8, 1)
-    walker.visible = false
-    board.add(walker)
-    const walkerPrev = new THREE.Vector3()
-    const walkerNow = new THREE.Vector3()
-    let walkerShow = 0
+    // Bongo Cat (public/keyboard, MIT, from Naresh-Khatri/3d-portfolio): two frames, one per paw.
+    // In the projects pose the board's front edge (local +z) faces away, and the cat lies along it.
+    const CAT_W = BOARD_W * 0.8
+    const CAT_SLOPE = Math.atan2(75, 317) // the drawing's own baseline runs downhill to the right
+    const catLoader = new THREE.TextureLoader()
+    const catFrames = ['/keyboard/bongo-1.png', '/keyboard/bongo-2.png'].map((url) => {
+      const map = catLoader.load(url)
+      map.colorSpace = THREE.SRGBColorSpace
+      const sprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({ map, transparent: true, toneMapped: false, depthTest: false, depthWrite: false })
+      )
+      sprite.renderOrder = 10 // paws reach over the keys
+      sprite.center.set(0.59, 0.256) // middle of the baseline
+      sprite.scale.set(CAT_W, (CAT_W * 289) / 457, 1)
+      sprite.visible = false
+      board.add(sprite)
+      return sprite
+    })
+    let catFrame = -1
+    let catStart = 0
+    const edgeA = new THREE.Vector3()
+    const edgeB = new THREE.Vector3()
 
     const keys: KeyObj[] = []
     const capGeoCache = new Map<number, THREE.BufferGeometry>()
@@ -351,28 +359,42 @@ export default function KeyboardScene() {
       )
     }
 
+    // far-row keys under each paw (local x runs right to left on screen in that pose)
+    const farKeyAt = (x: number) => {
+      let best = -1
+      keys.forEach((k, i) => {
+        if (k.id.startsWith('b') && (best < 0 || Math.abs(k.group.position.x - x) < Math.abs(keys[best].group.position.x - x))) best = i
+      })
+      return best
+    }
+    const catKeys = [farKeyAt(CAT_W * 0.49), farKeyAt(-CAT_W * 0.14)]
+
     // ---------- pose per state ----------
     let state: State = 'hero'
     const isMobile = () => window.innerWidth < 768
     const target = (s: State) => {
       const m = isMobile()
       const r = Math.min(1, (window.innerWidth / window.innerHeight) * 1.05)
-      const scale = r * (s === 'hero' ? 0.8 : s === 'contact' ? 0.75 : s === 'skills' ? (m ? 0.88 : 1.05) : s === 'about' ? 0.001 : 0.95)
+      const scale = r * (s === 'hero' ? 0.8 : s === 'contact' ? (m ? 0.32 : 0.75) : s === 'skills' ? (m ? 0.88 : 1.05) : s === 'about' ? (m ? 0.32 : 0.42) : 0.95)
       const pos =
         s === 'hero'
           ? m
             ? { x: 0, y: -1.5, z: 0 }
             : { x: 2.1, y: 0.1, z: 0 }
+          : s === 'about'
+            ? m
+              ? { x: 0.66, y: 1.8, z: 0 }
+              : { x: 2.7, y: 1.35, z: 0 }
           : s === 'contact'
             ? m
-              ? { x: 0, y: -1.2, z: 0 }
+              ? { x: 0.66, y: 1.8, z: 0 }
               : { x: 2.4, y: -0.8, z: 0 }
             : s === 'skills'
               ? { x: 0, y: -1.15, z: 0 }
-              : { x: 0, y: 0, z: 0 }
+              : { x: 0, y: s === 'projects' && !m ? -0.55 : 0, z: 0 }
       const rot =
-        s === 'projects' || (m && s === 'contact')
-          ? { x: Math.PI, y: Math.PI / 3, z: Math.PI }
+        s === 'projects' || s === 'about' || s === 'contact'
+          ? { x: Math.PI, y: Math.PI / 18, z: Math.PI } // turned right around, long back edge up top
           : { x: 0, y: s === 'skills' ? (m ? Math.PI / 6 : Math.PI / 12) : 0, z: 0 }
       return { pos, rot, scale }
     }
@@ -535,7 +557,7 @@ export default function KeyboardScene() {
       const since = (now - stateStart) / 1000
       if (reduce) loopY = 0
       else if (state === 'hero') loopY = 2 * Math.PI * backInOut(pingpong(since / 10))
-      else if (state === 'contact' && !isMobile()) loopY = -(Math.PI / 2) * quadOut(pingpong(Math.max(0, since - 0.8) / 5))
+      else if (state === 'contact' && !isMobile()) loopY = 0.3 * Math.sin(Math.max(0, since - 0.8) * 0.7) // gentle sway, the cat stays at the back
       else loopY = 0
 
       const reveal = reduce ? 1 : elasticOut(clamp01((now - revealStart) / 1500))
@@ -560,24 +582,35 @@ export default function KeyboardScene() {
         k.floatV += ((floatTarget - k.floatY) * 70 - k.floatV * 7) * dt
         k.floatY += k.floatV * dt
         k.group.position.y = KEY_H / 2 + 0.02 + k.floatY - k.press * 0.09
-        const lit = i === hover || k.press > 0.2 ? 0.3 : 0
+        const lit = i === hover || (state === 'skills' && k.press > 0.2) ? 0.3 : 0
         k.mat.emissiveIntensity += (lit - k.mat.emissiveIntensity) * Math.min(1, dt * 14)
       })
 
-      // the avatar walks across the keys in the projects pose
-      walkerShow += ((state === 'projects' ? 1 : 0) - walkerShow) * Math.min(1, dt * 6)
-      walker.visible = walkerShow > 0.02
-      if (walker.visible) {
-        const wt = now / 1000
-        walker.position.set(Math.sin(wt * 0.45) * BOARD_W * 0.38, KEY_H + 0.4, Math.sin(wt * 0.27) * U * 0.6)
-        walker.material.opacity = walkerShow
-        walker.getWorldPosition(walkerNow)
-        walkerNow.project(camera)
-        const dir = walkerNow.x - walkerPrev.x
-        walkerPrev.copy(walkerNow)
-        const f = Math.floor(now / 140) % 4
-        if (Math.abs(dir) > 1e-5) walkTex.repeat.x = dir < 0 ? -1 / 4 : 1 / 4
-        walkTex.offset.x = walkTex.repeat.x < 0 ? (f + 1) / 4 : f / 4
+      // the cat shows up shortly after the turn starts, then swaps paws every 0.1s
+      const catHere = state !== 'hero' && state !== 'skills'
+      if (!catHere) catStart = now
+      const catTime = (now - catStart) / 1000 // keeps running between sections, so the cat never blinks out
+      const catOn = catHere && (reduce || catTime > 0.3)
+      const frame = !catOn ? -1 : reduce ? 0 : Math.floor((catTime - 0.3) / 0.1) % 2
+      if (frame !== catFrame) {
+        catFrame = frame
+        catFrames.forEach((f, i) => (f.visible = i === frame))
+        if (frame >= 0 && !reduce) {
+          const k = keys[catKeys[frame]]
+          k.press = 1
+          k.released = true
+        }
+      }
+      if (catOn) {
+        // lie along the board's far edge as it appears on screen
+        root.updateMatrixWorld(true)
+        board.localToWorld(edgeA.set(BOARD_W / 2, KEY_H, depth / 2)).project(camera)
+        board.localToWorld(edgeB.set(-BOARD_W / 2, KEY_H, depth / 2)).project(camera)
+        const lean = Math.atan2(edgeB.y - edgeA.y, (edgeB.x - edgeA.x) * camera.aspect) + CAT_SLOPE
+        catFrames.forEach((f) => {
+          f.position.set(0, KEY_H + 0.04, depth / 2 - U * 0.35)
+          f.material.rotation = lean
+        })
       }
 
       stars.rotation.y = mouseX * 0.05 + now * 0.00001

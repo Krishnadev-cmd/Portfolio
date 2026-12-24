@@ -19,7 +19,7 @@ export default function Home() {
           <Hero />
           <TechStack />
           <Projects />
-          {/* while this block is on screen the keyboard tucks itself away */}
+          {/* while this block is on screen the keyboard sits small in the top right */}
           <div id="about">
             <Marquee />
             <Impact />

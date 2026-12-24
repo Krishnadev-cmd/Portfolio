@@ -1,25 +1,21 @@
 import { impact, personalInfo } from '@/lib/data'
-import Reveal from './Reveal'
+import Reveal, { SectionTitle } from './Reveal'
+import { SECTION } from '@/lib/ui'
 
 export default function Impact() {
   return (
-    <section id="impact" className="mx-auto max-w-[var(--page-width)] px-4 py-20 sm:px-6">
-      <Reveal className="mb-10 flex flex-col items-center gap-4 sm:items-start">
-        <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--action)] sm:text-sm">About me</span>
-        <h2 className="text-center text-3xl font-bold sm:text-left sm:text-4xl">
-          <span data-perch="stand" className="inline-block">Impact in numbers</span>
-        </h2>
-        <p className="max-w-3xl text-center text-sm leading-relaxed text-[var(--foreground)]/70 sm:text-left sm:text-base">
-          {personalInfo.bio}
-        </p>
+    <section id="impact" className={SECTION}>
+      <SectionTitle index="03" eyebrow="About me" title="Impact in numbers" />
+      <Reveal>
+        <p className="mb-10 max-w-2xl rounded-2xl card p-6 text-base leading-7 text-fg-2">{personalInfo.bio}</p>
       </Reveal>
-      <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {impact.map((stat, i) => (
           <li key={stat.label} className="flex">
-            <Reveal delay={i * 0.1} className="flex w-full flex-col items-center rounded-xl border border-white/10 bg-white/[0.04] p-4 text-center transition-colors hover:border-[var(--action)]/40 sm:p-6">
-              <span className="min-h-4 text-xs font-semibold uppercase tracking-wide text-[var(--foreground)]/40">{stat.company}</span>
-              <span className="mt-2 text-4xl font-bold text-[var(--action)] sm:text-5xl">{stat.value}</span>
-              <span className="mt-2 text-xs text-[var(--foreground)]/70 sm:text-sm">{stat.label}</span>
+            <Reveal delay={i * 0.05} className="flex w-full flex-col gap-2 rounded-2xl card p-6">
+              <span className="text-[13px] text-fg-3">{stat.label}</span>
+              <span className="font-display text-4xl font-semibold leading-none tracking-[-0.03em] text-action tabular-nums">{stat.value}</span>
+              <span className="font-mono text-xs text-fg-3">{stat.company}</span>
             </Reveal>
           </li>
         ))}

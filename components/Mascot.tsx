@@ -88,6 +88,14 @@ export default function Mascot() {
       return best
     }
 
+    // The projects section belongs to the cat on the keyboard (same thresholds as KeyboardScene).
+    const catsTurn = () => {
+      const vh = window.innerHeight
+      const projects = document.getElementById('projects')?.getBoundingClientRect().top ?? Infinity
+      const about = document.getElementById('about')?.getBoundingClientRect().top ?? Infinity
+      return projects <= vh * 0.7 && about > vh * 0.55
+    }
+
     let current: Element | null = null
     let onEl: Element | null = null
     let mode: 'jump' | 'walk' | null = null
@@ -124,10 +132,16 @@ export default function Mascot() {
     const tick = (now: number) => {
       const s = scale()
       sprite.style.setProperty('--s', String(s))
-      const target = pick()
+      const target = catsTurn() ? null : pick()
+      wrap.inert = !target
 
       if (!target) {
         wrap.style.opacity = '0'
+        // reappear at the next perch instead of flying in from the old one
+        pos = null
+        current = null
+        mode = null
+        setOn(null)
         raf = requestAnimationFrame(tick)
         return
       }
@@ -213,7 +227,7 @@ export default function Mascot() {
       className="pointer-events-none fixed left-0 top-0 z-40 opacity-0 transition-opacity duration-300 will-change-transform"
     >
       {bubble && (
-        <div className="bubble absolute bottom-full left-1/2 mb-2 w-max max-w-[220px] -translate-x-1/2 bg-[var(--foreground)] px-3 py-2 text-xs font-medium text-[var(--background)]">
+        <div className="bubble absolute bottom-full left-1/2 mb-2 w-max max-w-[220px] -translate-x-1/2 bg-fg px-3 py-2 font-mono text-xs text-background">
           {bubble}
         </div>
       )}

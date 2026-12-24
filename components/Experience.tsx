@@ -1,39 +1,40 @@
 import { ArrowUpRight } from 'lucide-react'
 import { experience } from '@/lib/data'
 import Reveal, { SectionTitle } from './Reveal'
+import { SECTION } from '@/lib/ui'
 
 const startYear = (date: string) => Number(date.match(/\d{4}/)?.[0] ?? 0)
 
 export default function Experience() {
   const jobs = [...experience].sort((a, b) => startYear(b.date) - startYear(a.date))
   return (
-    <section id="experience" className="mx-auto max-w-[var(--page-width)] px-4 py-20 sm:px-6">
-      <SectionTitle eyebrow="Where I've worked" title="Experience" />
+    <section id="experience" className={SECTION}>
+      <SectionTitle index="04" eyebrow="Where I've worked" title="Experience" />
       <ol className="flex flex-col">
         {jobs.map((job, i) => (
-          <li key={job.company} className="group/row grid gap-4 border-t border-white/10 py-10 sm:grid-cols-[12rem_1fr] sm:gap-10">
+          <li key={job.company} className="group/row grid gap-6 border-t border-line py-10 md:grid-cols-[192px_1fr] md:gap-10">
             <Reveal>
-              <time className="flex flex-col">
-                <span className="mb-3 text-xs uppercase tracking-wider text-[var(--foreground)]/50">{job.date}</span>
+              <time className="flex flex-col gap-3">
+                <span className="font-mono text-[13px] text-fg-3">{job.date}</span>
                 <span
                   data-perch="hang"
                   data-perch-x="left"
-                  className="inline-block w-fit text-5xl font-bold leading-none tracking-tight text-[var(--muted)] tabular-nums transition-colors duration-500 group-hover/row:text-[var(--foreground)] data-[mascot-on]:text-[var(--foreground)] sm:text-7xl"
+                  className="inline-block w-fit text-5xl font-medium leading-none tracking-[-0.03em] text-muted tabular-nums transition-colors duration-300 ease-out group-hover/row:text-fg data-[mascot-on]:text-fg md:text-7xl"
                 >
                   {startYear(job.date)}
                 </span>
               </time>
             </Reveal>
-            <Reveal delay={0.1 + i * 0.05}>
-              <article className="rounded-xl border border-white/10 bg-white/[0.03] p-6 transition-colors duration-300 hover:border-[var(--action)]/40">
+            <Reveal delay={0.05 + i * 0.05}>
+              <article className="rounded-2xl card p-6 transition-colors duration-150 ease-out hover:border-line-strong">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-xl font-semibold">{job.title}</h3>
-                  <span className="text-sm font-medium text-[var(--action)]">{job.company}</span>
+                  <h3 className="font-display text-xl font-semibold tracking-[-0.02em]">{job.title}</h3>
+                  <span className="text-sm text-fg-2">{job.company}</span>
                 </div>
-                <ul className="mt-4 flex flex-col gap-2">
+                <ul className="mt-4 flex flex-col gap-3">
                   {job.description.map((d) => (
-                    <li key={d} className="flex gap-3 text-sm leading-relaxed text-[var(--foreground)]/75">
-                      <span aria-hidden className="mt-0.5 text-[var(--action)]">▹</span>
+                    <li key={d} className="flex gap-3 text-[15px] leading-6 text-fg-2">
+                      <span aria-hidden className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-fg-3" />
                       <span>{d}</span>
                     </li>
                   ))}
@@ -43,9 +44,9 @@ export default function Experience() {
                     href={job.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-5 inline-flex items-center gap-1 text-sm text-[var(--foreground)]/70 transition-colors hover:text-[var(--action)]"
+                    className="mt-6 inline-flex items-center gap-2 text-sm text-fg-2 transition-colors duration-150 ease-out hover:text-fg"
                   >
-                    View certificate <ArrowUpRight size={16} />
+                    View certificate <ArrowUpRight size={16} strokeWidth={1.5} />
                   </a>
                 )}
               </article>

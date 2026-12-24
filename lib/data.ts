@@ -45,10 +45,30 @@ export const skills = {
   ],
 };
 
-export const projects = [
+export type Project = {
+  id: number
+  title: string
+  kind: string
+  description: string
+  technologies: string[]
+  image: string
+  /** Muted screen recording in public/videos. Without one the card shows `image`. */
+  video?: string
+  poster?: string
+  /** Flat colour behind the preview window. */
+  tone: string
+  liveUrl?: string
+  githubUrl?: string
+}
+
+export const projects: Project[] = [
   {
     id: 1,
     title: 'MarketOps',
+    kind: 'Publishing platform',
+    tone: '#5c3a12',
+    video: '/videos/marketops.mp4',
+    poster: '/videos/marketops.jpg',
     description: ' compliance-driven platform for publishing marketing content across LinkedIn and web, enforcing dual-authorization approvals, version locking, pre-publish checks, and immutable audit logs.',
     technologies: ['TypeScript', 'Next.js', 'LLM', 'File Management', 'Socket.io', 'WebRTC'],
     image: '/images/MarketOps.png', // Update with your project image path
@@ -58,6 +78,8 @@ export const projects = [
   {
     id: 2,
     title: 'Casual Competitor',
+    kind: 'Causal analysis app',
+    tone: '#1c3a4d',
     description: 'A Streamlit web application for discovering causal relationships in your data using Microsoft\'s DoWhy library. This tool helps you identify and quantify causal effects between variables in your datasets through correlation-based graph discovery and rigorous causal inference.',
     technologies: ['Causica', 'DoWhy', 'Correlation Analysis', 'Streamlit', 'Data Analysis', 'Machine Learning'],
     image: '/images/casual-competitor.png', // Update with your project image path
@@ -67,6 +89,10 @@ export const projects = [
   {
     id: 3,
     title: 'Scheme-Saathi',
+    kind: 'Conversational AI',
+    tone: '#1f4636',
+    video: '/videos/scheme-saathi.mp4',
+    poster: '/videos/scheme-saathi.jpg',
     description: 'A multilingual conversational AI platform that helps citizens discover suitable Indian government schemes, check eligibility, understand required documents, and access official application links.',
     technologies: ['TypeScript', 'Next.js', 'LLM', 'Telegram Bot', "Pipeline"],
     image: '/images/Gemini_Generated_Image_eeegfneeegfneeeg.png', // Update with your project image path
@@ -76,6 +102,8 @@ export const projects = [
   {
     id: 4,
     title: 'House Energy prediction (AWS)',
+    kind: 'Machine learning pipeline',
+    tone: '#4a2a3a',
     description: 'An end-to-end machine learning pipeline for predicting household energy consumption using AWS services and Next.js web interface.',
     technologies: ['AWS', 'PySpark', 'SageMaker', 'NextJS', 'Machine Learning', 'DataScience'],
     image: '/images/Gemini_Generated_Image_ohq17dohq17dohq1.png',
