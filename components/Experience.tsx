@@ -1,101 +1,58 @@
-'use client'
-import { motion } from 'framer-motion'
-import { useInView } from 'react-intersection-observer'
-import { useState } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import { experience } from '@/lib/data'
-import { ArrowRight } from 'lucide-react'
+import Reveal, { SectionTitle } from './Reveal'
+
+const startYear = (date: string) => Number(date.match(/\d{4}/)?.[0] ?? 0)
 
 export default function Experience() {
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  })
-
-  const [selectedCompanyIndex, setSelectedCompanyIndex] = useState(0)
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.5,
-      },
-    },
-  }
-
+  const jobs = [...experience].sort((a, b) => startYear(b.date) - startYear(a.date))
   return (
-    <section id="experience" className="py-24 md:py-32">
-      <div className="container mx-auto px-6 max-w-5xl">
-        <motion.h2
-          ref={ref}
-          variants={itemVariants}
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
-          className="text-4xl md:text-5xl font-bold text-center mb-16 text-white"
-        >
-          Where I Have Worked
-        </motion.h2>
-
-        <motion.div
-          variants={itemVariants}
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
-          className="flex flex-col lg:flex-row gap-8"
-        >
-          {/* Company List (Tabs) */}
-          <div className="lg:w-1/4 flex lg:flex-col overflow-x-auto lg:overflow-visible no-scrollbar bg-gray-800 rounded-lg shadow-lg self-start">
-            {experience.map((job, index) => (
-              <button
-                key={job.company}
-                className={`py-3 px-6 text-left text-lg font-medium transition-colors duration-300 whitespace-nowrap
-                  ${index === selectedCompanyIndex
-                    ? 'text-violet-500 border-l-4 border-violet-500 bg-gray-700'
-                    : 'text-gray-400 hover:text-white hover:bg-gray-700 border-l-4 border-transparent'
-                  }`}
-                onClick={() => setSelectedCompanyIndex(index)}
-              >
-                {job.company}
-              </button>
-            ))}
-          </div>
-
-          {/* Experience Details */}
-          <div className="lg:w-3/4 bg-gray-800 p-8 rounded-lg shadow-lg">
-            {experience[selectedCompanyIndex] && (
-              <motion.div
-                key={selectedCompanyIndex} // Key for re-animating content on tab change
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3 }}
-              >
-                <h3 className="text-2xl font-bold text-white mb-2">
-                  {experience[selectedCompanyIndex].title}{' '}
-                  <a
-                    href={experience[selectedCompanyIndex].link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-violet-500 hover:underline"
-                  >
-                    @{experience[selectedCompanyIndex].company}
-                  </a>
-                </h3>
-                <p className="text-gray-400 text-sm mb-4">
-                  {experience[selectedCompanyIndex].date}
-                </p>
-                <ul className="list-none space-y-3 text-gray-300">
-                  {experience[selectedCompanyIndex].description.map((desc, idx) => (
-                    <li key={idx} className="flex items-start">
-                      <ArrowRight size={18} className="text-violet-500 mr-3 mt-1 flex-shrink-0" />
-                      <span>{desc}</span>
+    <section id="experience" className="mx-auto max-w-[var(--page-width)] px-4 py-20 sm:px-6">
+      <SectionTitle eyebrow="Where I've worked" title="Experience" />
+      <ol className="flex flex-col">
+        {jobs.map((job, i) => (
+          <li key={job.company} className="group/row grid gap-4 border-t border-white/10 py-10 sm:grid-cols-[12rem_1fr] sm:gap-10">
+            <Reveal>
+              <time className="flex flex-col">
+                <span className="mb-3 text-xs uppercase tracking-wider text-[var(--foreground)]/50">{job.date}</span>
+                <span
+                  data-perch="hang"
+                  data-perch-x="left"
+                  className="inline-block w-fit text-5xl font-bold leading-none tracking-tight text-[var(--muted)] tabular-nums transition-colors duration-500 group-hover/row:text-[var(--foreground)] data-[mascot-on]:text-[var(--foreground)] sm:text-7xl"
+                >
+                  {startYear(job.date)}
+                </span>
+              </time>
+            </Reveal>
+            <Reveal delay={0.1 + i * 0.05}>
+              <article className="rounded-xl border border-white/10 bg-white/[0.03] p-6 transition-colors duration-300 hover:border-[var(--action)]/40">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-xl font-semibold">{job.title}</h3>
+                  <span className="text-sm font-medium text-[var(--action)]">{job.company}</span>
+                </div>
+                <ul className="mt-4 flex flex-col gap-2">
+                  {job.description.map((d) => (
+                    <li key={d} className="flex gap-3 text-sm leading-relaxed text-[var(--foreground)]/75">
+                      <span aria-hidden className="mt-0.5 text-[var(--action)]">▹</span>
+                      <span>{d}</span>
                     </li>
                   ))}
                 </ul>
-              </motion.div>
-            )}
-          </div>
-        </motion.div>
-      </div>
+                {job.link && (
+                  <a
+                    href={job.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex items-center gap-1 text-sm text-[var(--foreground)]/70 transition-colors hover:text-[var(--action)]"
+                  >
+                    View certificate <ArrowUpRight size={16} />
+                  </a>
+                )}
+              </article>
+            </Reveal>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }

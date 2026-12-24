@@ -1,6 +1,6 @@
 export const personalInfo = {
   name: 'Krishnadev M',
-  email: 'ksisop2003@gmail.com',
+  email: 'kdisop2003@gmail.com',
   phone: '+91 7356432693',
   address: 'Kannur , Kerala ,India',
   shortBio: 'Experienced in developing and deploying full-functional, robust and scalable web applications from base to production.',
@@ -126,20 +126,95 @@ export const experience = [
     title: 'Generative AI Engineer',
     date: 'Dec 2025 - Present',
     description: [
-      "Collaborated with Teams and Provided Solutions to Problems which improved Efficiency by 20%.s",
+      "Collaborated with Teams and Provided Solutions to Problems which improved Efficiency by 20%.",
       "Worked on Creating Prototype Solutions and Moving them to Production with Scalability , Reliability and Availability",
-      "Developed and deployed a specialized RAG system to enable AI-driven insights from enterprise documents, which increased information retrieval speed for Financial clients by 18%.,"
+      "Developed and deployed a specialized RAG system to enable AI-driven insights from enterprise documents, which increased information retrieval speed for Financial clients by 18%."
     ],
     // link: 'https://drive.google.com/file/d/1xQUV55womg2LMQSV_e-OiZs6VQwEabF5/view?usp=sharing',
   },
 ];
 
+export const hero = {
+  titleLight: 'Generative AI Engineer',
+  titleBold: 'Full Stack & ML',
+  tagline: 'I build, ship and scale AI-powered products, from the first prototype to production.',
+  note: 'Currently building RAG systems for enterprise clients at UST Global.',
+}
+
+// Icons come from the devicon CDN. `invert` is for logos drawn in black.
+export const stack = [
+  { name: 'Python', icon: 'python/python-original.svg', color: '#3b82f6' },
+  { name: 'TypeScript', icon: 'typescript/typescript-original.svg', color: '#0ea5e9' },
+  { name: 'React', icon: 'react/react-original.svg', color: '#06b6d4' },
+  { name: 'Next.js', icon: 'nextjs/nextjs-original.svg', color: '#f0f0f0', invert: true },
+  { name: 'Java', icon: 'java/java-original.svg', color: '#ef4444' },
+  { name: 'Spring Boot', icon: 'spring/spring-original.svg', color: '#22c55e' },
+  { name: 'PostgreSQL', icon: 'postgresql/postgresql-original.svg', color: '#60a5fa' },
+  { name: 'MongoDB', icon: 'mongodb/mongodb-original.svg', color: '#22c55e' },
+  { name: 'Docker', icon: 'docker/docker-original.svg', color: '#0ea5e9' },
+  { name: 'TensorFlow', icon: 'tensorflow/tensorflow-original.svg', color: '#f59e0b' },
+]
+
+export const impact = [
+  { value: '20%', label: 'Team efficiency gained', company: 'UST Global' },
+  { value: '18%', label: 'Faster document retrieval', company: 'UST Global' },
+  { value: '10K+', label: 'Inventory items analysed', company: 'Fellowship.AI' },
+  { value: '7+', label: 'Projects shipped', company: 'Personal & freelance' },
+]
+
+export const softSkills = [
+  'Teamwork',
+  'Problem solving',
+  'Ownership',
+  'Fast learner',
+  'Clear communication',
+  'Attention to detail',
+  'Curiosity',
+]
+
+export const education = [
+  {
+    abbreviation: 'CEV',
+    level: 'Bachelor of Technology',
+    title: 'Computer Science & Engineering',
+    university: 'College of Engineering Vadakara',
+    start: '2021',
+    end: '2025',
+  },
+]
+
+// Keycaps of the 3D keyboard in the Tech Stack section, in keyboard order:
+// 4 rows of 5 keys (physical keys 1-5, Q-T, A-G, Z-B press them too).
+// `icon` is a devicon path; leave it out to print `short` on the keycap instead.
+// `level` comes from `skills` above; leave it out to hide the bar.
+export const techStack = [
+  { name: 'Python', icon: 'python/python-original.svg', color: '#3b82f6', level: 95, desc: 'My go-to for ML pipelines, data work and quick backend services.' },
+  { name: 'JavaScript', icon: 'javascript/javascript-original.svg', color: '#f0db4f', level: 90, desc: 'The language of the web, from small scripts to full apps.' },
+  { name: 'TypeScript', icon: 'typescript/typescript-original.svg', color: '#3178c6', level: 95, desc: 'Typed JavaScript for every serious frontend and Node project.' },
+  { name: 'React', icon: 'react/react-original.svg', color: '#61dafb', level: 90, desc: 'Component-driven UIs with hooks, state and smooth interactions.' },
+  { name: 'Next.js', icon: 'nextjs/nextjs-original.svg', color: '#f0f0f0', invert: true, level: 80, desc: 'Full-stack React: routing, server rendering and API routes. This site runs on it.' },
+  { name: 'Java', icon: 'java/java-original.svg', color: '#f89820', desc: 'Strongly typed backend work and data structures practice.' },
+  { name: 'Spring Boot', icon: 'spring/spring-original.svg', color: '#6db33f', desc: 'Production-ready Java services and REST APIs.' },
+  { name: 'MongoDB', icon: 'mongodb/mongodb-original.svg', color: '#47a248', level: 70, desc: 'Document storage for fast-moving, flexible schemas.' },
+  { name: 'PostgreSQL', icon: 'postgresql/postgresql-original.svg', color: '#336791', level: 75, desc: 'Relational data, joins and solid queries.' },
+  { name: 'MySQL', icon: 'mysql/mysql-original.svg', color: '#00758f', level: 75, desc: 'Classic relational database for structured app data.' },
+  { name: 'Redis', icon: 'redis/redis-original.svg', color: '#dc382d', level: 75, desc: 'Caching, queues and anything that needs to be fast.' },
+  { name: 'Docker', icon: 'docker/docker-original.svg', color: '#2496ed', level: 90, desc: 'Containers that run the same on my laptop and in production.' },
+  { name: 'Git / GitHub', icon: 'git/git-original.svg', color: '#f05032', level: 85, desc: 'Branches, reviews and clean history.' },
+  { name: 'Tailwind CSS', icon: 'tailwindcss/tailwindcss-original.svg', color: '#38bdf8', level: 70, desc: 'Utility-first styling, used all over this page.' },
+  { name: 'Socket.io', icon: 'socketio/socketio-original.svg', color: '#f0f0f0', invert: true, level: 70, desc: 'Real-time features like chat and live updates.' },
+  { name: 'TensorFlow', icon: 'tensorflow/tensorflow-original.svg', color: '#ff6f00', level: 80, desc: 'Training and serving deep learning models.' },
+  { name: 'Machine Learning', icon: 'scikitlearn/scikitlearn-original.svg', color: '#f7931e', level: 75, desc: 'Classic ML, causal inference and computer vision projects.' },
+  { name: 'LLMs & RAG', short: 'LLM', color: '#ffae23', desc: 'Retrieval-augmented generation and LLM apps, my day job at UST Global.' },
+  { name: 'Cloud Functions', icon: 'googlecloud/googlecloud-original.svg', color: '#4285f4', level: 70, desc: 'Serverless functions for event-driven backends.' },
+  { name: 'Data Structures & Algorithms', short: 'DSA', color: '#a78bfa', level: 80, desc: 'Problem solving fundamentals behind everything else.' },
+]
+
 export const navLinks = [
-  { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Stats', href: '#stats' },
-  { name: 'Experience', href: '#experience' },
+  { name: 'Home', href: '#home' },
   { name: 'Projects', href: '#projects' },
-  { name: 'Other Projects', href: '#other-projects' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Tech Stack', href: '#skills' },
+  { name: 'Education', href: '#education' },
   { name: 'Contact', href: '#contact' },
 ];

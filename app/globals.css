@@ -1,46 +1,238 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0a; /* Very dark background */
-  --foreground: #e0e0e0; /* Light grey for text */
-  --accent: #8b5cf6; /* Purple accent color (example: violet-500) */
+  --background: #161413;
+  --foreground: #f0f0f0;
+  --action: #ffae23;
+  --muted: #4c4b4a;
+  --page-width: 1200px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-action: var(--action);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --animate-soft-pulse: soft-pulse 5s ease-in-out infinite;
+  --animate-screen-flicker: screen-flicker 3.2s steps(1) infinite;
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-float-slow: float-slow 6s ease-in-out infinite;
+  --animate-bounce-x: bounce-x 1.4s ease-in-out infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
-  background-color: var(--background); /* Solid background for now, will add subtle texture later if needed */
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: 'Inter', sans-serif; /* Assuming a clean sans-serif font like Inter */
   min-height: 100vh;
-  scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
-/* Basic global styles for links, etc. */
+::selection {
+  background: var(--action);
+  color: var(--background);
+}
+
 a {
-  color: var(--accent);
+  color: inherit;
   text-decoration: none;
 }
 
-a:hover {
-  text-decoration: underline;
+/* ---------- sprite sheet ----------
+   public/sprites/avatar.png is a 4 x 7 grid of 24px frames.
+   --s = pixel scale, --row = animation row, --dur = loop length. */
+.sprite {
+  --s: 3;
+  --row: 0;
+  width: calc(24px * var(--s));
+  height: calc(24px * var(--s));
+  background-image: url(/sprites/avatar.png);
+  background-repeat: no-repeat;
+  background-size: calc(96px * var(--s)) calc(168px * var(--s));
+  background-position: 0 calc(-24px * var(--s) * var(--row));
+  image-rendering: pixelated;
+  animation: sprite-play var(--dur, 0.7s) steps(4) infinite;
+}
+.sprite[data-frame] {
+  animation: none;
+  background-position-x: calc(-24px * var(--s) * var(--frame));
 }
 
-@keyframes blink {
+@keyframes sprite-play {
+  from { background-position-x: 0; }
+  to { background-position-x: calc(-96px * var(--s)); }
+}
+
+@keyframes soft-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.92); }
+}
+
+@keyframes screen-flicker {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+  18% { opacity: 0.86; }
+  32% { opacity: 0.97; }
+  55% { opacity: 0.8; }
+  74% { opacity: 0.94; }
 }
 
-.animate-blink {
-  animation: blink 1s step-end infinite;
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
-.Typewriter__cursor {
-  background-color: var(--accent); /* Use accent color for cursor */
-  width: 2px; /* Make it a bit wider */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes bounce-x {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
+@keyframes code-fall {
+  0% { opacity: 0; transform: translateY(-10vh); }
+  10% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(110vh); }
+}
+
+.code-rain span {
+  position: absolute;
+  top: 0;
+  animation: code-fall linear infinite;
+}
+
+.bubble {
+  image-rendering: pixelated;
+  box-shadow:
+    0 -3px 0 0 #0d0908, 0 3px 0 0 #0d0908, -3px 0 0 0 #0d0908, 3px 0 0 0 #0d0908;
+}
+
+/* ---------- 3D tech stack keyboard ---------- */
+.kb-stage {
+  --u: clamp(30px, calc((100vw - 72px) / 9.6), 76px);
+  --gap: calc(var(--u) * 0.12);
+  --rx: 34deg;
+  perspective: 1400px;
+}
+@media (max-width: 640px) {
+  .kb-stage { --rx: 22deg; }
+}
+.kb {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--rx) + var(--rx-extra, 0deg))) rotateY(var(--ry, 0deg)) rotateZ(-1.5deg);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  padding: calc(var(--u) * 0.28);
+  border-radius: calc(var(--u) * 0.4);
+  background: linear-gradient(170deg, #2e2a28 0%, #1f1c1b 55%, #191716 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 calc(var(--u) * 0.22) 0 #0f0d0c,
+    0 calc(var(--u) * 0.22 + 2px) 0 rgba(255, 174, 35, 0.35),
+    0 calc(var(--u) * 0.9) calc(var(--u) * 1.4) calc(var(--u) * -0.3) rgba(0, 0, 0, 0.85),
+    0 0 calc(var(--u) * 2) calc(var(--u) * -0.6) rgba(255, 174, 35, 0.25);
+}
+.kb-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: calc(var(--u) * 0.12);
+  border-radius: calc(var(--u) * 0.2);
+  background: #121010;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+.kb-row {
+  display: flex;
+  gap: var(--gap);
+}
+.keycap {
+  --depth: calc(var(--u) * 0.11);
+  position: relative;
+  flex-basis: 0;
+  height: var(--u);
+  border-radius: calc(var(--u) * 0.16);
+  background: linear-gradient(180deg, #3b3734, #2a2624);
+  box-shadow:
+    0 var(--depth) 0 #151312,
+    0 calc(var(--depth) + 3px) calc(var(--u) * 0.18) rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform: translateY(0);
+  transition: transform 70ms ease-out, box-shadow 70ms ease-out;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.keycap-top {
+  position: absolute;
+  inset: calc(var(--u) * 0.06) calc(var(--u) * 0.08) calc(var(--u) * 0.13);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(var(--u) * 0.12);
+  background: linear-gradient(160deg, #46413e, #2f2b29);
+  color: rgba(240, 240, 240, 0.7);
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+  transition: box-shadow 0.2s, background 0.2s;
+}
+.keycap[data-accent] { background: linear-gradient(180deg, #e39a1c, #b87a12); }
+.keycap[data-accent] .keycap-top {
+  background: linear-gradient(160deg, #ffbb45, #f0a01a);
+  color: #161413;
+  font-weight: 600;
+}
+.keycap-legend {
+  position: absolute;
+  left: calc(var(--u) * 0.08);
+  top: calc(var(--u) * 0.04);
+  font-family: var(--font-mono, monospace);
+  font-size: calc(var(--u) * 0.15);
+  color: rgba(240, 240, 240, 0.35);
+}
+.keycap-icon {
+  width: calc(var(--u) * 0.48);
+  height: calc(var(--u) * 0.48);
+  object-fit: contain;
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.45));
+  transition: filter 0.2s, transform 0.2s;
+}
+.keycap-icon.invert { filter: invert(1); }
+.keycap:hover .keycap-top,
+.keycap:focus-visible .keycap-top,
+.keycap[data-active] .keycap-top {
+  box-shadow:
+    inset 0 -2px 4px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1.5px var(--c),
+    0 0 calc(var(--u) * 0.35) calc(var(--u) * -0.05) var(--c);
+}
+.keycap:hover .keycap-icon,
+.keycap[data-active] .keycap-icon { filter: drop-shadow(0 0 4px var(--c)); transform: scale(1.08); }
+.keycap:hover .keycap-icon.invert,
+.keycap[data-active] .keycap-icon.invert { filter: invert(1); }
+.keycap[data-pressed] {
+  transform: translateY(calc(var(--depth) - 1px));
+  box-shadow: 0 1px 0 #151312, 0 2px 4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+@media (max-width: 640px) {
+  .keycap-legend { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb { transition: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

@@ -1,42 +1,61 @@
-'use client'
-import { motion } from 'framer-motion'
-import { Github, Linkedin } from 'lucide-react'
-import { personalInfo } from '@/lib/data'
+import { Github, Linkedin, Mail } from 'lucide-react'
+import { navLinks, personalInfo } from '@/lib/data'
+import { Logo } from './Navbar'
 
 export default function Footer() {
   return (
-    <footer className="bg-transparent text-white py-12 text-center">
-      <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="flex justify-center space-x-6 mb-6">
-            <motion.a
-              href={personalInfo.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-violet-500 transition-colors"
-              whileHover={{ scale: 1.2 }}
-            >
-              <Github size={28} />
-            </motion.a>
-            <motion.a
-              href={personalInfo.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-violet-500 transition-colors"
-              whileHover={{ scale: 1.2 }}
-            >
-              <Linkedin size={28} />
-            </motion.a>
+    <footer className="mx-auto max-w-[var(--page-width)] px-4 pb-8 pt-16 sm:px-6">
+      <div data-perch="stand" data-perch-x="center" className="grid gap-10 border-t border-white/10 pt-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="flex flex-col items-start gap-3">
+          <Logo className="text-4xl" />
+          <p className="text-lg font-semibold">{personalInfo.name}</p>
+          <p className="max-w-xs text-sm text-[var(--foreground)]/60">{personalInfo.shortBio}</p>
+        </div>
+        <nav aria-label="Footer">
+          <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-[var(--foreground)]/50">Sections</h3>
+          <ul className="grid grid-cols-2 gap-2 text-sm">
+            {navLinks.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="text-[var(--foreground)]/70 transition-colors hover:text-[var(--action)]">
+                  {l.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div>
+          <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-[var(--foreground)]/50">Find me</h3>
+          <div className="flex gap-3">
+            {[
+              { href: personalInfo.social.github, label: 'GitHub', Icon: Github },
+              { href: personalInfo.social.linkedin, label: 'LinkedIn', Icon: Linkedin },
+              { href: `mailto:${personalInfo.email}`, label: 'E-mail', Icon: Mail },
+            ].map(({ href, label, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target={href.startsWith('http') ? '_blank' : undefined}
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="flex h-10 w-10 items-center justify-center rounded border border-white/10 text-[var(--foreground)]/70 transition-colors hover:border-[var(--action)] hover:text-[var(--action)]"
+              >
+                <Icon size={18} />
+              </a>
+            ))}
           </div>
-          <p className="text-gray-500 text-sm">
-            © {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
-          </p>
-        </motion.div>
+          <a
+            href={personalInfo.resumeLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex rounded-sm bg-[var(--action)] px-4 py-2 text-sm font-medium text-[var(--background)] transition-colors hover:bg-[var(--action)]/80"
+          >
+            Download CV
+          </a>
+        </div>
       </div>
+      <p className="mt-12 text-center text-xs text-[var(--foreground)]/40">
+        © {new Date().getFullYear()} {personalInfo.name}. Pixel avatar drawn from a 24px sprite sheet.
+      </p>
     </footer>
   )
 }
