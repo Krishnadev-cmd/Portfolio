@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* a phone on its side */
+@custom-variant short (@media (max-height: 500px) and (orientation: landscape));
+/* fingers rather than a mouse */
+@custom-variant touch (@media (pointer: coarse));
+
 :root {
   /* deep space ramp: blue black with starlight text */
   --deep: #04060c;

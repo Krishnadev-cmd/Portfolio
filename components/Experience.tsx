@@ -52,7 +52,7 @@ export default function Experience() {
                     href={job.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-2 text-sm text-fg-2 transition-colors duration-150 ease-out hover:text-fg"
+                    className="mt-6 touch:mt-3 touch:min-h-11 inline-flex items-center gap-2 text-sm text-fg-2 transition-colors duration-150 ease-out hover:text-fg"
                   >
                     View certificate <ArrowUpRight size={16} strokeWidth={1.5} />
                   </a>

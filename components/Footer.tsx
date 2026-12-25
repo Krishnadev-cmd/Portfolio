@@ -15,10 +15,10 @@ export default function Footer() {
         </div>
         <nav aria-label="Footer" className="flex flex-col gap-4">
           <h3 className="font-pixel text-base text-action">Sections</h3>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm touch:gap-y-0">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="text-fg-2 transition-colors duration-150 ease-out hover:text-fg">
+                <a href={l.href} className="touch:flex touch:min-h-11 touch:items-center text-fg-2 transition-colors duration-150 ease-out hover:text-fg">
                   {l.name}
                 </a>
               </li>

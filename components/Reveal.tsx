@@ -32,7 +32,7 @@ export function SectionTitle({ eyebrow, title, id, index }: { eyebrow: string; t
         {index && <span className="text-fg-3 tabular-nums">{index}</span>}
         {eyebrow}
       </span>
-      <h2 id={id} className="display text-5xl md:text-7xl">
+      <h2 id={id} className="display text-[clamp(38px,12.3vw,48px)] md:text-7xl">
         <span data-perch="stand" data-perch-x="center" className="inline-block">
           {title}
         </span>

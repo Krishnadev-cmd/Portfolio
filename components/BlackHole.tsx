@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
-import { currentSceneState, type SceneState } from '@/lib/scene-state'
+import { currentSceneState, heroSpace, isPhone, type SceneState } from '@/lib/scene-state'
 
 /*
   The page background: a black hole with a glowing disk, seen edge on.
@@ -112,7 +112,7 @@ const POSES: Record<SceneState, Pose> = {
   contact: { x: 0.25, y: 0.2, r: 0.1, dim: 0.9 },
 }
 const POSES_MOBILE: Record<SceneState, Pose> = {
-  hero: { x: 0, y: -0.163, r: 0.041, dim: 1 },
+  hero: { x: 0, y: -0.163, r: 0.041, dim: 1 }, // replaced by the measured free space, see poseFor
   skills: { x: 0, y: -0.24, r: 0.06, dim: 0.9 },
   projects: { x: 0.22, y: 0.3, r: 0.035, dim: 0.9 },
   about: { x: 0.1, y: -0.36, r: 0.05, dim: 0.45 },
@@ -165,7 +165,20 @@ export default function BlackHole() {
     }
     resize()
 
-    const poseFor = () => (window.innerWidth < 768 ? POSES_MOBILE : POSES)[currentSceneState()]
+    const poseFor = (): Pose => {
+      const s = currentSceneState()
+      const h = window.innerHeight
+      if (!isPhone()) {
+        // sizes are set for wide screens; shrink on narrower ones so it stays clear of the text
+        const p = POSES[s]
+        return { ...p, r: p.r * Math.min(1, window.innerWidth / h / 1.6) }
+      }
+      if (s !== 'hero') return POSES_MOBILE[s]
+      const space = heroSpace()
+      // no room under the buttons: let it rise over the bottom edge instead
+      if (space.tight) return { x: 0, y: -0.5, r: 0.045, dim: 1 }
+      return { x: 0, y: 0.5 - (space.top + space.height * 0.25) / h, r: (space.height * 0.096) / h, dim: 1 }
+    }
     const cur = { ...poseFor() }
     let travel = window.scrollY / window.innerHeight
     const look = { x: 0, y: 0 }

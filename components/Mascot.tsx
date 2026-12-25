@@ -54,7 +54,9 @@ export default function Mascot() {
       if (r.width === 0 && r.height === 0) return null
       const s = scale()
       const kind = (el.getAttribute('data-perch') || 'stand') as Kind
-      const ax = el.getAttribute('data-perch-x') || 'right'
+      let ax = el.getAttribute('data-perch-x') || 'right'
+      // on a phone held sideways the middle spot would cover the small label above the heading
+      if (ax === 'center' && window.innerHeight <= 500) ax = 'right'
       let x = ax === 'left' ? r.left + 14 * s : ax === 'center' ? r.left + r.width / 2 : r.right - 14 * s
       x = clamp(x, 12 * s + 6, window.innerWidth - 12 * s - 6)
       const top = kind === 'hang' ? r.bottom - 2 * s : kind === 'sit' ? r.top - 19 * s : r.top - 24 * s

@@ -45,7 +45,7 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-[var(--page-width)] items-center justify-between px-6 md:px-8">
-        <a href="#home" aria-label="Back to top" className="text-lg">
+        <a href="#home" aria-label="Back to top" className="flex h-11 items-center text-lg">
           <Logo />
         </a>
 
@@ -82,14 +82,14 @@ export default function Navbar() {
           onClick={() => setOpen((o) => !o)}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
-          className="flex h-9 w-9 items-center justify-center rounded-lg text-fg-2 md:hidden"
+          className="-mr-2.5 flex h-11 w-11 items-center justify-center rounded-lg text-fg-2 md:hidden"
         >
           {open ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
         </button>
       </nav>
 
       <div
-        className={`fixed inset-x-0 top-16 border-b border-line bg-background/95 backdrop-blur-md transition-[opacity,transform] duration-200 ease-out md:hidden ${
+        className={`fixed inset-x-0 top-16 max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain border-b border-line bg-background/95 backdrop-blur-md transition-[opacity,transform] duration-200 ease-out md:hidden ${
           open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'
         }`}
       >

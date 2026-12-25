@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { techStack } from '@/lib/data'
-import { currentSceneState, type SceneState } from '@/lib/scene-state'
+import { currentSceneState, heroSpace, isPhone, type SceneState } from '@/lib/scene-state'
 import {
   BOTTOM,
   PHYSICAL,
@@ -350,27 +350,40 @@ export default function KeyboardScene() {
 
     // ---------- pose per state ----------
     let state: State = 'hero'
-    const isMobile = () => window.innerWidth < 768
+    const isMobile = isPhone
     const target = (s: State) => {
       const m = isMobile()
-      const r = Math.min(1, (window.innerWidth / window.innerHeight) * 1.05)
-      const scale = r * (s === 'hero' ? (m ? 0.72 : 0.66) : s === 'contact' ? (m ? 0.32 : 0.75) : s === 'skills' ? (m ? 0.88 : 1.05) : s === 'about' ? (m ? 0.32 : 0.42) : 0.95)
-      const pos =
-        s === 'hero'
-          ? m
-            ? { x: 0, y: -2.4, z: 0 }
-            : { x: 2.1, y: -1.15, z: 0 }
-          : s === 'about'
-            ? m
-              ? { x: 0.66, y: 1.8, z: 0 }
-              : { x: 2.7, y: 1.35, z: 0 }
-          : s === 'contact'
-            ? m
-              ? { x: 0.66, y: 1.8, z: 0 }
-              : { x: 2.4, y: -0.8, z: 0 }
-            : s === 'skills'
-              ? { x: 0, y: -1.15, z: 0 }
-              : { x: 0, y: s === 'projects' && !m ? -0.55 : 0, z: 0 }
+      const a = window.innerWidth / window.innerHeight
+      const edge = 2.69 * a // world x of the right screen edge
+      const fit = 0.92 * a // the board is about 5 units wide: this scale fills the screen width
+      let scale = Math.min(1, a * 1.05) * 0.95
+      let pos = { x: 0, y: m ? 0 : -0.55, z: 0 } // projects
+      if (s === 'hero' && m) {
+        // sits in the lower part of the free space under the buttons
+        const space = heroSpace()
+        const h = window.innerHeight
+        scale = space.tight ? 0.001 : Math.min(fit * 0.85, (0.84 * space.height) / h)
+        pos = { x: 0, y: (0.5 - (space.top + space.height * 0.71) / h) * 7.3, z: 0 }
+      } else if (s === 'hero') {
+        scale = Math.min(0.66, a * 0.46)
+        pos = { x: Math.min(2.1, a * 1.3), y: -1.15, z: 0 }
+      } else if (s === 'skills') {
+        scale = Math.min(1, a * 1.05) * (m ? 0.88 : 1.05)
+        pos = { x: 0, y: -1.15, z: 0 }
+      } else if (m) {
+        if (s !== 'projects') {
+          scale = a * 0.3
+          pos = { x: edge - 0.6, y: (0.5 - 152 / window.innerHeight) * 5.64, z: 0 } // beside the heading, below the menu
+        }
+      } else if (s === 'about' || (s === 'contact' && a < 1.2)) {
+        // small, in the top right corner; tablets have no room beside the contact form either
+        scale = 0.42 * Math.min(1, a / (a < 1.2 ? 1.5 : 1.25))
+        pos = { x: Math.min(2.7, edge - 3.1 * scale - 0.1), y: a < 1.2 ? 1.75 : 1.35, z: 0 }
+      } else if (s === 'contact') {
+        scale = Math.min(0.75, a * 0.4)
+        pos = { x: Math.min(2.4, edge - 2.5 * scale - 0.1), y: -0.8, z: 0 }
+      }
+      scale = Math.min(scale, fit)
       const rot =
         s === 'projects' || s === 'about' || s === 'contact'
           ? { x: Math.PI, y: Math.PI / 18, z: Math.PI } // turned right around, long back edge up top
@@ -496,6 +509,7 @@ export default function KeyboardScene() {
     window.addEventListener('keydown', onKeyDown)
     window.addEventListener('keyup', onKeyUp)
     window.addEventListener('resize', onResize)
+    document.fonts?.ready.then(onResize) // the hero text settles once the fonts are in
 
     // ---------- loop ----------
     const qBase = new THREE.Quaternion()
@@ -529,7 +543,7 @@ export default function KeyboardScene() {
       const since = (now - stateStart) / 1000
       if (reduce) loopY = 0
       else if (state === 'hero') loopY = 2 * Math.PI * backInOut(pingpong(since / 10))
-      else if (state === 'contact' && !isMobile()) loopY = 0.3 * Math.sin(Math.max(0, since - 0.8) * 0.7) // gentle sway, the cat stays at the back
+      else if (state === 'contact' && window.innerWidth / window.innerHeight >= 1.2) loopY = 0.3 * Math.sin(Math.max(0, since - 0.8) * 0.7) // gentle sway, the cat stays at the back
       else loopY = 0
 
       const reveal = reduce ? 1 : elasticOut(clamp01((now - revealStart) / 1500))
@@ -541,10 +555,10 @@ export default function KeyboardScene() {
         const vh = window.innerHeight
         const screenY = (x: number) => ((1 - board.localToWorld(corner.set(x, KEY_H, -depth / 2)).project(camera).y) / 2) * vh
         const boardTop = Math.min(screenY(-BOARD_W / 2), screenY(BOARD_W / 2))
-        const wanted = panel.getBoundingClientRect().top + 160 + 24
+        const wanted = panel.getBoundingClientRect().top + (vh <= 500 ? 88 + 12 : 160 + 24)
         // about 6.4 world units per viewport height at this camera
         lift += ((boardTop - wanted) / vh) * 6.4 * (reduce ? 1 : Math.min(1, dt * 9))
-        lift = Math.min(1.6, Math.max(0, lift))
+        lift = Math.min(1.6, Math.max(vh <= 500 ? -0.9 : -0.35, lift))
       } else if (state !== 'skills') lift += (0 - lift) * Math.min(1, dt * 5)
       root.position.set(cur.pos.x + mouseX * 0.15, cur.pos.y + lift - mouseY * 0.1, cur.pos.z)
       root.scale.setScalar(Math.max(0.001, cur.scale * reveal))
