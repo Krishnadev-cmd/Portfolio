@@ -78,14 +78,16 @@ export const projects: Project[] = [
   },
   {
     id: 3,
-    title: 'Causal Competitor',
-    kind: 'Causal analysis app',
+    title: 'ClaimBot',
+    kind: 'AI agent for GitHub issues',
     tone: '#1c3a4d',
-    description: 'A Streamlit web application for discovering causal relationships in your data using Microsoft\'s DoWhy library. This tool helps you identify and quantify causal effects between variables in your datasets through correlation-based graph discovery and rigorous causal inference.',
-    technologies: ['Causica', 'DoWhy', 'Correlation Analysis', 'Streamlit', 'Data Analysis', 'Machine Learning'],
-    image: '/images/causal-competitor.png', // Update with your project image path
-    liveUrl: 'https://casual-competitor-susbk7aqfls5uxswyrp2qz.streamlit.app/',
-    githubUrl: 'https://github.com/Krishnadev-cmd/Casual-Competitor',
+    video: '/videos/claimbot.mp4',
+    poster: '/videos/claimbot.jpg',
+    description: 'A bidding marketplace for GitHub issues. Contributors claim an issue with a deadline, the best offer wins on trust, speed and current load, and an AI agent checks in on progress and reopens issues that go quiet.',
+    technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'LLM', 'GitHub Webhooks'],
+    image: '/videos/claimbot.jpg',
+    liveUrl: 'https://claim-sentry.vercel.app/',
+    githubUrl: 'https://github.com/Krishnadev-cmd/ClaimBot',
   },
   {
     id: 4,
