@@ -3,8 +3,8 @@ export const personalInfo = {
   email: 'kdisop2003@gmail.com',
   phone: '+91 7356432693',
   address: 'Kannur , Kerala ,India',
-  shortBio: 'Experienced in developing and deploying full-functional, robust and scalable web applications from base to production.',
-  bio: 'I’m Krishnadev M, a developer who began my journey in tech as a Intern at Fellowship.ai and later as a Generative AI Engineer at UST Global. I Graduated from College Of Engineering Vadakara as an Computer Science Engineering Graduate in 2025 . I have Expertise in  Java , SpringBoot , Python , NextJS , React.JS , PostgrSQL , MongoDB and many more. I am Passionate about building Scalable , Reliable and Available Solutions',
+  shortBio: 'Generative AI Engineer building RAG systems and LLM services for fintech.',
+  bio: 'I’m a Generative AI Engineer at UST, where I build RAG systems, LLM integrations and serverless AI services on AWS. I started as a Data Science Intern at Fellowship.ai and graduated in Computer Science from College of Engineering Vadakara in 2025. I work mainly with Python, TypeScript, Next.js, FastAPI and PostgreSQL.',
   profilePicture: '/images/profile.png',
   social: {
     github: 'https://github.com/Krishnadev-cmd',
@@ -18,32 +18,20 @@ export const personalInfo = {
     'LLM',
   ],
   achievementsLink: '/achievements',
-  resumeLink: 'https://docs.google.com/document/d/1LYsoj5SDBFeZrx8ZkE2ilYm4A6BkBV60/edit?usp=sharing&ouid=106453264344342090622&rtpof=true&sd=true'
+  // a PDF in public/: replace that file to update the resume
+  resumeLink: '/Krishnadev-M-Resume.pdf',
 };
 
-export const skills = {
-  core: [
-    { name: 'Python', level: 95 },
-    { name: 'JavaScript', level: 90 },
-    { name: 'TypeScript', level: 95 },
-    { name: 'React.js', level: 90 },
-    { name: 'Next.js', level: 80 },
-    { name: 'Mongo DB', level: 70 },
-    { name: 'My Sql (Queries)', level: 75 },
-    { name: 'PostgreSQL (Queries)', level: 75 },
-    { name: 'Redis (Queries)', level: 75 },
-    { name: 'Machine Learning', level: 75 },
-    { name: 'Tensorflow', level: 80 },
-    { name: 'Docker', level: 90 },
-  ],
-  other: [
-    { name: 'Git/Github', level: 85 },
-    { name: 'Tailwind CSS', level: 70 },
-    { name: 'Cloud Functions', level: 70 },
-    { name: 'Data Structures & Algorithms', level: 80 },
-    { name: 'Socket.io', level: 70 },
-  ],
-};
+// Same groups as the resume, Generative AI first.
+export const skillGroups = [
+  { name: 'Generative AI', items: ['LLMs', 'RAG', 'LangChain', 'LangGraph', 'MCP', 'Guardrails', 'Telemetry'] },
+  { name: 'Programming Languages', items: ['Python', 'C', 'C++'] },
+  { name: 'Databases', items: ['MySQL', 'MongoDB', 'PostgreSQL', 'Supabase'] },
+  { name: 'Deep Learning', items: ['TensorFlow', 'PyTorch', 'Computer Vision', 'Natural Language Processing'] },
+  { name: 'Full-Stack & Web', items: ['TypeScript', 'JavaScript', 'HTML', 'Tailwind CSS', 'Next.js', 'React.js', 'Node.js', 'FastAPI'] },
+  { name: 'Machine Learning & Data Science', items: ['Machine Learning', 'scikit-learn', 'Data Analysis', 'Pandas', 'NumPy', 'PySpark'] },
+  { name: 'DevOps & Tools', items: ['Git', 'GitHub', 'Docker', 'AWS'] },
+]
 
 export type Project = {
   id: number
@@ -64,30 +52,6 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 1,
-    title: 'MarketOps',
-    kind: 'Publishing platform',
-    tone: '#4a3a26',
-    video: '/videos/marketops.mp4',
-    poster: '/videos/marketops.jpg',
-    description: ' compliance-driven platform for publishing marketing content across LinkedIn and web, enforcing dual-authorization approvals, version locking, pre-publish checks, and immutable audit logs.',
-    technologies: ['TypeScript', 'Next.js', 'LLM', 'File Management', 'Socket.io', 'WebRTC'],
-    image: '/images/MarketOps.png', // Update with your project image path
-    liveUrl: 'https://marketing-ops-frontend.vercel.app/',
-    githubUrl: 'https://github.com/Krishnadev-cmd/MarketingOps',
-  },
-  {
-    id: 2,
-    title: 'Casual Competitor',
-    kind: 'Causal analysis app',
-    tone: '#1c3a4d',
-    description: 'A Streamlit web application for discovering causal relationships in your data using Microsoft\'s DoWhy library. This tool helps you identify and quantify causal effects between variables in your datasets through correlation-based graph discovery and rigorous causal inference.',
-    technologies: ['Causica', 'DoWhy', 'Correlation Analysis', 'Streamlit', 'Data Analysis', 'Machine Learning'],
-    image: '/images/casual-competitor.png', // Update with your project image path
-    liveUrl: 'https://casual-competitor-susbk7aqfls5uxswyrp2qz.streamlit.app/',
-    githubUrl: 'https://github.com/Krishnadev-cmd/Casual-Competitor',
-  },
-  {
-    id: 3,
     title: 'Scheme-Saathi',
     kind: 'Conversational AI',
     tone: '#1f4636',
@@ -100,6 +64,30 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/Krishnadev-cmd/scheme-saathi',
   },
   {
+    id: 2,
+    title: 'MarketOps',
+    kind: 'Publishing platform',
+    tone: '#4a3a26',
+    video: '/videos/marketops.mp4',
+    poster: '/videos/marketops.jpg',
+    description: ' compliance-driven platform for publishing marketing content across LinkedIn and web, enforcing dual-authorization approvals, version locking, pre-publish checks, and immutable audit logs.',
+    technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'LLM'],
+    image: '/images/MarketOps.png', // Update with your project image path
+    liveUrl: 'https://marketing-ops-frontend.vercel.app/',
+    githubUrl: 'https://github.com/Krishnadev-cmd/MarketingOps',
+  },
+  {
+    id: 3,
+    title: 'Causal Competitor',
+    kind: 'Causal analysis app',
+    tone: '#1c3a4d',
+    description: 'A Streamlit web application for discovering causal relationships in your data using Microsoft\'s DoWhy library. This tool helps you identify and quantify causal effects between variables in your datasets through correlation-based graph discovery and rigorous causal inference.',
+    technologies: ['Causica', 'DoWhy', 'Correlation Analysis', 'Streamlit', 'Data Analysis', 'Machine Learning'],
+    image: '/images/causal-competitor.png', // Update with your project image path
+    liveUrl: 'https://casual-competitor-susbk7aqfls5uxswyrp2qz.streamlit.app/',
+    githubUrl: 'https://github.com/Krishnadev-cmd/Casual-Competitor',
+  },
+  {
     id: 4,
     title: 'House Energy prediction (AWS)',
     kind: 'Machine learning pipeline',
@@ -109,7 +97,6 @@ export const projects: Project[] = [
     image: '/images/Gemini_Generated_Image_ohq17dohq17dohq1.png',
     githubUrl: 'https://github.com/Krishnadev-cmd/House-Energy',
   },
-  
 ];
 
 export const otherProjects = [
@@ -150,9 +137,9 @@ export type Job = {
 
 export const experience: Job[] = [
   {
-    company: 'Fellowship.AI',
-    title: 'Data Science Fellow',
-    date: 'Oct 2024 - Dec 2024',
+    company: 'Fellowship.ai',
+    title: 'Data Science Intern',
+    date: 'Oct 2024 – Dec 2024',
     description: [
       'Orchestrated data collection and analysis for over 10,000 inventory items across multiple departments.',
       'Participated in structured internship training and collaborative development sprints with cross-functional teams.',
@@ -160,14 +147,15 @@ export const experience: Job[] = [
     link: 'https://drive.google.com/file/d/1xQUV55womg2LMQSV_e-OiZs6VQwEabF5/view?usp=sharing',
   },
   {
-    company: 'UST Global',
+    company: 'UST',
     logo: '/logos/ust.svg',
     title: 'Generative AI Engineer',
-    date: 'Dec 2025 - Present',
+    date: 'Dec 2025 – Present',
     description: [
-      "Collaborated with Teams and Provided Solutions to Problems which improved Efficiency by 20%.",
-      "Worked on Creating Prototype Solutions and Moving them to Production with Scalability , Reliability and Availability",
-      "Developed and deployed a specialized RAG system to enable AI-driven insights from enterprise documents, which increased information retrieval speed for Financial clients by 18%."
+      'Integrated LLMs into fintech applications through AI gateways, giving secure, centralized model access.',
+      'Developed and deployed a RAG system over enterprise documents, increasing retrieval speed for financial clients by 18%.',
+      'Worked in Agile sprints with cross-functional teams, improving Response Rate and Latency by 20%.',
+      'Built serverless GenAI services on AWS Lambda for scalable, cost-efficient LLM workflows.',
     ],
     // link: 'https://drive.google.com/file/d/1xQUV55womg2LMQSV_e-OiZs6VQwEabF5/view?usp=sharing',
   },
@@ -176,28 +164,13 @@ export const experience: Job[] = [
 export const hero = {
   titleLight: 'Generative AI Engineer',
   titleBold: 'Full Stack & ML',
-  tagline: 'I build, ship and scale AI-powered products, from the first prototype to production.',
-  note: 'Currently building RAG systems for enterprise clients at UST Global.',
+  tagline: personalInfo.shortBio,
 }
 
-// Icons come from the devicon CDN. `invert` is for logos drawn in black.
-export const stack = [
-  { name: 'Python', icon: 'python/python-original.svg', color: '#3b82f6' },
-  { name: 'TypeScript', icon: 'typescript/typescript-original.svg', color: '#0ea5e9' },
-  { name: 'React', icon: 'react/react-original.svg', color: '#06b6d4' },
-  { name: 'Next.js', icon: 'nextjs/nextjs-original.svg', color: '#f0f0f0', invert: true },
-  { name: 'Java', icon: 'java/java-original.svg', color: '#ef4444' },
-  { name: 'Spring Boot', icon: 'spring/spring-original.svg', color: '#22c55e' },
-  { name: 'PostgreSQL', icon: 'postgresql/postgresql-original.svg', color: '#60a5fa' },
-  { name: 'MongoDB', icon: 'mongodb/mongodb-original.svg', color: '#22c55e' },
-  { name: 'Docker', icon: 'docker/docker-original.svg', color: '#0ea5e9' },
-  { name: 'TensorFlow', icon: 'tensorflow/tensorflow-original.svg', color: '#f59e0b' },
-]
-
 export const impact = [
-  { value: '20%', label: 'Team efficiency gained', company: 'UST Global' },
-  { value: '18%', label: 'Faster document retrieval', company: 'UST Global' },
-  { value: '10K+', label: 'Inventory items analysed', company: 'Fellowship.AI' },
+  { value: '20%', label: 'Team efficiency gained', company: 'UST' },
+  { value: '18%', label: 'Faster document retrieval', company: 'UST' },
+  { value: '10K+', label: 'Inventory items analysed', company: 'Fellowship.ai' },
   { value: '7+', label: 'Projects shipped', company: 'Personal & freelance' },
 ]
 
@@ -213,30 +186,33 @@ export const education = [
 ]
 
 // Keycaps of the 3D keyboard in the Tech Stack section, in keyboard order:
-// 4 rows of 5 keys (physical keys 1-5, Q-T, A-G, Z-B press them too).
+// 4 rows of 5 keys (physical keys 1-5, Q-T, A-G, Z-B press them too), one theme per row.
 // `icon` is a devicon path; leave it out to print `short` on the keycap instead.
-// `level` comes from `skills` above; leave it out to hide the bar.
 export const techStack = [
-  { name: 'Python', icon: 'python/python-original.svg', color: '#3b82f6', level: 95, desc: 'My go-to for ML pipelines, data work and quick backend services.' },
-  { name: 'JavaScript', icon: 'javascript/javascript-original.svg', color: '#f0db4f', level: 90, desc: 'The language of the web, from small scripts to full apps.' },
-  { name: 'TypeScript', icon: 'typescript/typescript-original.svg', color: '#3178c6', level: 95, desc: 'Typed JavaScript for every serious frontend and Node project.' },
-  { name: 'React', icon: 'react/react-original.svg', color: '#61dafb', level: 90, desc: 'Component-driven UIs with hooks, state and smooth interactions.' },
-  { name: 'Next.js', icon: 'nextjs/nextjs-original.svg', color: '#f0f0f0', invert: true, level: 80, desc: 'Full-stack React: routing, server rendering and API routes. This site runs on it.' },
-  { name: 'Java', icon: 'java/java-original.svg', color: '#f89820', desc: 'Strongly typed backend work and data structures practice.' },
-  { name: 'Spring Boot', icon: 'spring/spring-original.svg', color: '#6db33f', desc: 'Production-ready Java services and REST APIs.' },
-  { name: 'MongoDB', icon: 'mongodb/mongodb-original.svg', color: '#47a248', level: 70, desc: 'Document storage for fast-moving, flexible schemas.' },
-  { name: 'PostgreSQL', icon: 'postgresql/postgresql-original.svg', color: '#336791', level: 75, desc: 'Relational data, joins and solid queries.' },
-  { name: 'MySQL', icon: 'mysql/mysql-original.svg', color: '#00758f', level: 75, desc: 'Classic relational database for structured app data.' },
-  { name: 'Redis', icon: 'redis/redis-original.svg', color: '#dc382d', level: 75, desc: 'Caching, queues and anything that needs to be fast.' },
-  { name: 'Docker', icon: 'docker/docker-original.svg', color: '#2496ed', level: 90, desc: 'Containers that run the same on my laptop and in production.' },
-  { name: 'Git / GitHub', icon: 'git/git-original.svg', color: '#f05032', level: 85, desc: 'Branches, reviews and clean history.' },
-  { name: 'Tailwind CSS', icon: 'tailwindcss/tailwindcss-original.svg', color: '#38bdf8', level: 70, desc: 'Utility-first styling, used all over this page.' },
-  { name: 'Socket.io', icon: 'socketio/socketio-original.svg', color: '#f0f0f0', invert: true, level: 70, desc: 'Real-time features like chat and live updates.' },
-  { name: 'TensorFlow', icon: 'tensorflow/tensorflow-original.svg', color: '#ff6f00', level: 80, desc: 'Training and serving deep learning models.' },
-  { name: 'Machine Learning', icon: 'scikitlearn/scikitlearn-original.svg', color: '#f7931e', level: 75, desc: 'Classic ML, causal inference and computer vision projects.' },
-  { name: 'LLMs & RAG', short: 'LLM', color: '#f4b860', desc: 'Retrieval-augmented generation and LLM apps, my day job at UST Global.' },
-  { name: 'Cloud Functions', icon: 'googlecloud/googlecloud-original.svg', color: '#4285f4', level: 70, desc: 'Serverless functions for event-driven backends.' },
-  { name: 'Data Structures & Algorithms', short: 'DSA', color: '#a78bfa', level: 80, desc: 'Problem solving fundamentals behind everything else.' },
+  // Generative AI
+  { name: 'LLMs', short: 'LLM', color: '#f4b860', desc: 'Integrated into fintech applications through AI gateways.' },
+  { name: 'RAG', short: 'RAG', color: '#f4b860', desc: 'Retrieval over enterprise documents, live with financial clients.' },
+  { name: 'LangChain', short: 'Chain', color: '#7fd1b9', desc: 'Prompts, retrievers and tools wired into LLM applications.' },
+  { name: 'LangGraph', short: 'Graph', color: '#7fd1b9', desc: 'Stateful, multi-step agent workflows.' },
+  { name: 'MCP', short: 'MCP', color: '#f4b860', desc: 'Model Context Protocol: connecting models to tools and data.' },
+  // Python and machine learning
+  { name: 'Python', icon: 'python/python-original.svg', color: '#3b82f6', desc: 'My go-to for AI services, ML pipelines and data work.' },
+  { name: 'C++', icon: 'cplusplus/cplusplus-original.svg', color: '#659ad2', desc: 'Compiled, strongly typed programming.' },
+  { name: 'PyTorch', icon: 'pytorch/pytorch-original.svg', color: '#ee4c2c', desc: 'Building and training deep learning models.' },
+  { name: 'TensorFlow', icon: 'tensorflow/tensorflow-original.svg', color: '#ff6f00', desc: 'Training and serving deep learning models.' },
+  { name: 'scikit-learn', icon: 'scikitlearn/scikitlearn-original.svg', color: '#f7931e', desc: 'Classic machine learning and data analysis.' },
+  // Full-stack and web
+  { name: 'TypeScript', icon: 'typescript/typescript-original.svg', color: '#3178c6', desc: 'Typed JavaScript for every serious frontend and Node project.' },
+  { name: 'JavaScript', icon: 'javascript/javascript-original.svg', color: '#f0db4f', desc: 'The language of the web, from small scripts to full apps.' },
+  { name: 'React', icon: 'react/react-original.svg', color: '#61dafb', desc: 'Component-driven UIs with hooks, state and smooth interactions.' },
+  { name: 'Next.js', icon: 'nextjs/nextjs-original.svg', color: '#f0f0f0', invert: true, desc: 'Full-stack React: routing, server rendering and API routes. This site runs on it.' },
+  { name: 'FastAPI', icon: 'fastapi/fastapi-original.svg', color: '#009688', desc: 'Fast, typed Python APIs behind AI features.' },
+  // Databases, DevOps and cloud
+  { name: 'PostgreSQL', icon: 'postgresql/postgresql-original.svg', color: '#336791', desc: 'Relational data, joins and solid queries.' },
+  { name: 'MongoDB', icon: 'mongodb/mongodb-original.svg', color: '#47a248', desc: 'Document storage for fast-moving, flexible schemas.' },
+  { name: 'Docker', icon: 'docker/docker-original.svg', color: '#2496ed', desc: 'Containers that run the same on my laptop and in production.' },
+  { name: 'Git / GitHub', icon: 'git/git-original.svg', color: '#f05032', desc: 'Branches, reviews and clean history.' },
+  { name: 'AWS', short: 'AWS', color: '#ff9900', desc: 'Serverless GenAI services on AWS Lambda.' },
 ]
 
 export const navLinks = [

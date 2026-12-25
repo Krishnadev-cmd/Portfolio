@@ -1,6 +1,6 @@
 import { Github, Linkedin, Mail } from 'lucide-react'
 import { navLinks, personalInfo } from '@/lib/data'
-import { BTN_ICON, BTN_PRIMARY } from '@/lib/ui'
+import { BTN_ICON } from '@/lib/ui'
 import { Logo } from './Navbar'
 
 export default function Footer() {
@@ -38,9 +38,6 @@ export default function Footer() {
               </a>
             ))}
           </div>
-          <a href={personalInfo.resumeLink} target="_blank" rel="noopener noreferrer" className={`${BTN_PRIMARY} w-fit`}>
-            Download CV
-          </a>
         </div>
       </div>
       <p className="mt-12 font-mono text-xs text-fg-3">

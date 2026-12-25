@@ -2,12 +2,12 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Volume2, VolumeX } from 'lucide-react'
-import { techStack } from '@/lib/data'
+import { skillGroups, techStack } from '@/lib/data'
 import { ENTER_INFO, SELECT_EVENT, SPACE_INFO, devicon, type KeySelect } from '@/lib/keyboard'
-import { SectionTitle } from './Reveal'
+import Reveal, { SectionTitle } from './Reveal'
 import { SECTION } from '@/lib/ui'
 
-type Info = { name: string; desc: string; color: string; icon?: string; short?: string; invert?: boolean; level?: number }
+type Info = { name: string; desc: string; color: string; icon?: string; short?: string; invert?: boolean }
 
 /** The 3D keyboard itself lives in <KeyboardScene />, fixed behind the page. This section is the stage for it. */
 export default function TechStack() {
@@ -34,9 +34,11 @@ export default function TechStack() {
     })
 
   return (
-    <section id="skills" className={`${SECTION} relative flex min-h-[230vh] flex-col`}>
+    <section id="skills" className={`${SECTION} relative flex flex-col`}>
       <SectionTitle index="01" eyebrow="Tools I build with" title="Tech Stack" />
 
+      {/* the stage: the info panel stays put while the keyboard is on screen */}
+      <div className="min-h-[190vh]">
       <div className="sticky top-24 z-20 mx-auto w-full max-w-xl">
         <div
           id="skill-panel"
@@ -78,16 +80,6 @@ export default function TechStack() {
                 <div className="min-w-0 flex-1">
                   <h3 className="font-display text-lg font-semibold tracking-[-0.02em]">{info.name}</h3>
                   <p className="mt-1 pr-6 text-sm leading-6 text-fg-2">{info.desc}</p>
-                  {info.level !== undefined && (
-                    <div className="mt-3 flex items-center gap-3">
-                      <div className="flex flex-1 gap-[3px]" role="meter" aria-valuenow={info.level} aria-valuemin={0} aria-valuemax={100} aria-label={`${info.name} level`}>
-                        {Array.from({ length: 20 }, (_, k) => (
-                          <span key={k} className="h-1.5 flex-1" style={{ background: k < Math.round(info.level! / 5) ? info.color : 'rgba(196,214,245,0.1)' }} />
-                        ))}
-                      </div>
-                      <span className="font-mono text-xs text-fg-3 tabular-nums">{info.level}%</span>
-                    </div>
-                  )}
                 </div>
               </motion.div>
             ) : (
@@ -107,14 +99,27 @@ export default function TechStack() {
         </div>
       </div>
 
-      {/* accessible list of the same skills, for screen readers */}
-      <ul className="sr-only">
-        {techStack.map((s) => (
-          <li key={s.name}>
-            {s.name}: {s.desc}
-          </li>
-        ))}
-      </ul>
+      </div>
+
+      <Reveal className="relative z-20 rounded-2xl card p-6 md:p-8">
+        <h3 className="mb-6 font-display text-2xl font-semibold tracking-[-0.02em]">All skills</h3>
+        <dl className="border-t border-line">
+          {skillGroups.map((g) => (
+            <div key={g.name} className="grid gap-3 border-b border-line py-4 last:border-b-0 last:pb-0 md:grid-cols-[240px_1fr] md:gap-8">
+              <dt className="text-[15px] font-medium leading-7">{g.name}</dt>
+              <dd>
+                <ul className="flex flex-wrap gap-2">
+                  {g.items.map((t) => (
+                    <li key={t} className="rounded-md border border-line bg-raised px-2 py-1 font-mono text-xs text-fg-2">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
     </section>
   )
 }

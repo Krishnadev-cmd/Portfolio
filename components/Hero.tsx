@@ -2,7 +2,7 @@
 import { motion } from 'framer-motion'
 import { ArrowDown, Github, Linkedin } from 'lucide-react'
 import { hero, personalInfo } from '@/lib/data'
-import { BTN_ICON, BTN_PRIMARY, BTN_SECONDARY } from '@/lib/ui'
+import { BTN_ICON, BTN_PRIMARY } from '@/lib/ui'
 
 const item = {
   hidden: { opacity: 0, y: 8 },
@@ -31,15 +31,9 @@ export default function Hero() {
           <motion.p custom={3} variants={item} initial="hidden" animate="visible" className="mt-4 max-w-md text-base leading-7 md:mt-6 text-fg-2 md:text-lg md:leading-8">
             {hero.tagline}
           </motion.p>
-          <motion.p custom={4} variants={item} initial="hidden" animate="visible" className="mt-2 max-w-md text-sm leading-6 text-fg-3">
-            {hero.note}
-          </motion.p>
 
-          <motion.div custom={5} variants={item} initial="hidden" animate="visible" className="mt-8 flex flex-wrap items-center gap-3">
-            <a href={personalInfo.resumeLink} target="_blank" rel="noopener noreferrer" className={BTN_PRIMARY}>
-              Resume
-            </a>
-            <a href="#contact" className={BTN_SECONDARY}>
+          <motion.div custom={4} variants={item} initial="hidden" animate="visible" className="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#contact" className={BTN_PRIMARY}>
               Hire me
             </a>
             <span aria-hidden className="mx-1 h-6 w-px bg-line" />

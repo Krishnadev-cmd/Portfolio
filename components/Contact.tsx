@@ -33,7 +33,7 @@ export default function Contact() {
             <span data-perch="stand" data-perch-x="center" className="inline-block">Liked my <br className="md:hidden" />work?</span>
           </h2>
           <p className="mt-3 max-w-md text-base leading-7 text-fg-2">
-            I&apos;m open to new roles and interesting projects. Whether you want to hire me or just say hi, my inbox is always open.
+            Open to full-time Generative AI and AI Engineer roles. Let&apos;s talk.
           </p>
           <a href={`mailto:${personalInfo.email}`} className="mt-3 inline-flex items-center gap-2 text-base text-fg underline decoration-line-strong underline-offset-4 transition-colors duration-150 ease-out hover:decoration-action">
             <Mail size={18} strokeWidth={1.5} className="text-fg-3" /> {personalInfo.email}
