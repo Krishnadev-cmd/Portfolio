@@ -18,18 +18,16 @@ export const personalInfo = {
     'LLM',
   ],
   achievementsLink: '/achievements',
-  // a PDF in public/: replace that file to update the resume
-  resumeLink: '/Krishnadev-M-Resume.pdf',
+  resumeLink: 'https://docs.google.com/document/d/1nIF-y-g5kuufMEKLO1SQj9bSb4zMuZoJWXJy0zHYY8k/edit?usp=sharing',
 };
 
 // Same groups as the resume, Generative AI first.
 export const skillGroups = [
-  { name: 'Generative AI', items: ['LLMs', 'RAG', 'LangChain', 'LangGraph', 'MCP', 'Guardrails', 'Telemetry'] },
-  { name: 'Programming Languages', items: ['Python', 'C', 'C++'] },
+  { name: 'Generative AI', items: ['LLMs', 'RAG', 'Prompt Engineering', 'LangChain', 'LangGraph', 'MCP', 'Guardrails', 'Telemetry'] },
+  { name: 'Programming Languages', items: ['Python', 'TypeScript', 'JavaScript', 'C', 'C++'] },
   { name: 'Databases', items: ['MySQL', 'MongoDB', 'PostgreSQL', 'Supabase'] },
-  { name: 'Deep Learning', items: ['TensorFlow', 'PyTorch', 'Computer Vision', 'Natural Language Processing'] },
-  { name: 'Full-Stack & Web', items: ['TypeScript', 'JavaScript', 'HTML', 'Tailwind CSS', 'Next.js', 'React.js', 'Node.js', 'FastAPI'] },
-  { name: 'Machine Learning & Data Science', items: ['Machine Learning', 'scikit-learn', 'Data Analysis', 'Pandas', 'NumPy', 'PySpark'] },
+  { name: 'Machine Learning', items: ['PyTorch', 'TensorFlow', 'scikit-learn', 'Computer Vision', 'NLP', 'Data Analysis', 'Pandas', 'NumPy', 'PySpark'] },
+  { name: 'Full-Stack & Web', items: ['Next.js', 'React.js', 'Node.js', 'FastAPI', 'Tailwind CSS', 'HTML'] },
   { name: 'DevOps & Tools', items: ['Git', 'GitHub', 'Docker', 'AWS'] },
 ]
 
@@ -143,8 +141,9 @@ export const experience: Job[] = [
     title: 'Data Science Intern',
     date: 'Oct 2024 – Dec 2024',
     description: [
-      'Orchestrated data collection and analysis for over 10,000 inventory items across multiple departments.',
-      'Participated in structured internship training and collaborative development sprints with cross-functional teams.',
+      'Built a causal inference solution for a warehouse, identifying cause-and-effect links between inventory products.',
+      'Built the machine learning logic for the project, reducing wait time by 20%.',
+      'Collaborated with a globally distributed team through Agile Scrum ceremonies and regular meetings.',
     ],
     link: 'https://drive.google.com/file/d/1xQUV55womg2LMQSV_e-OiZs6VQwEabF5/view?usp=sharing',
   },
@@ -155,8 +154,8 @@ export const experience: Job[] = [
     date: 'Dec 2025 – Present',
     description: [
       'Integrated LLMs into fintech applications through AI gateways, giving secure, centralized model access.',
-      'Developed and deployed a RAG system over enterprise documents, increasing retrieval speed for financial clients by 18%.',
-      'Worked in Agile sprints with cross-functional teams, improving Response Rate and Latency by 20%.',
+      'Developed and deployed a RAG system over enterprise documents, making retrieval 18% faster for financial clients.',
+      'Improved response rate and latency by 20%, working in Agile sprints with cross-functional teams.',
       'Built serverless GenAI services on AWS Lambda for scalable, cost-efficient LLM workflows.',
     ],
     // link: 'https://drive.google.com/file/d/1xQUV55womg2LMQSV_e-OiZs6VQwEabF5/view?usp=sharing',
@@ -170,7 +169,7 @@ export const hero = {
 }
 
 export const impact = [
-  { value: '20%', label: 'Team efficiency gained', company: 'UST' },
+  { value: '20%', label: 'Better response rate and latency', company: 'UST' },
   { value: '18%', label: 'Faster document retrieval', company: 'UST' },
   { value: '10K+', label: 'Inventory items analysed', company: 'Fellowship.ai' },
   { value: '7+', label: 'Projects shipped', company: 'Personal & freelance' },
@@ -179,8 +178,8 @@ export const impact = [
 export const education = [
   {
     abbreviation: 'CEV',
-    level: 'Bachelor of Technology',
-    title: 'Computer Science & Engineering',
+    level: 'Bachelor of Engineering',
+    title: 'Computer Science',
     university: 'College of Engineering Vadakara',
     start: '2021',
     end: '2025',
